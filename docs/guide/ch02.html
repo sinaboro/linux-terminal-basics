@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2장. 파일과 디렉터리 - 리눅스 터미널 기초</title>
+<meta name="description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:title" content="2장. 파일과 디렉터리 - 리눅스 터미널 기초"><meta property="og:description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:image" content="https://sinaboro.github.io/linux-terminal-basics/images/term_nano.png"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23e95420%27/%3E%3Ctext%20x%3D%2712%27%20y%3D%2717%27%20font-size%3D%2712%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27monospace%27%20font-weight%3D%27bold%27%3E%26gt%3B_%3C/text%3E%3C/svg%3E">
+<script>
+if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}
+</script>
+<style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f2a37;--acc:#e95420;--acc2:#c34113;
+--note:#fff7e8;--noteline:#e8890c;--code:#f3f5f7;--out:#fbfbf3;--link:#0969da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6edf3;--sub:#9da7b3;--line:#30363d;--bg:#0f141a;
+--card:#161b22;--navy:#0b1017;--note:#2a2312;--noteline:#c77a12;--code:#1b222b;--out:#1d1f16;--link:#58a6ff;--acc2:#e95420}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--link)}img{max-width:100%;height:auto}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+header.top a{color:#fff;text-decoration:none}.logo{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo b{color:var(--acc)}
+header.top .sp{flex:1}header.top .btn{font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 16px 60px;max-width:1180px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.45}
+.side a.on{background:var(--acc);color:#fff;font-weight:700}.side a:hover:not(.on){background:var(--line)}
+.side .pdf{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+article{min-width:0}
+article h1{font-size:28px;line-height:1.35;margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--acc)}
+article h2{font-size:22px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc2)}
+article h3{font-size:18px;margin:28px 0 8px}
+figure{margin:18px 0;text-align:center}.heroimg img{max-width:760px;width:100%}figure img{border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
+blockquote.note p{margin:6px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+p.where{margin:18px 0 -8px;font-size:14px;color:var(--sub)}p.where b{color:#1d5fa8;margin-right:6px}
+.file,.out{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
+background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,"Malgun Gothic",monospace}
+.out{background:#6b6b4e;color:#fff;width:max-content}
+.file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
+.file+pre,.out+pre{border-top-left-radius:0;margin-top:6px}.file+pre{border-top-right-radius:0}
+.out+pre{background:var(--out)}
+pre{position:relative;background:var(--code);padding:34px 14px 12px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre{line-height:1.55}pre code{display:block;background:none;padding:0;font-size:14px;line-height:1.55}
+pre code.hljs{padding:0!important;background:none!important}
+.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);
+background:var(--card);color:var(--ink);cursor:pointer;opacity:.85}.copy:hover{opacity:1}.copy.ok{background:#2da44e;color:#fff;border-color:#2da44e}
+.pager{display:flex;gap:12px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a small{display:block;color:var(--sub)}.pager .next{text-align:right}
+select.jump{display:none;width:100%;font-size:16px;padding:8px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:860px){.doc{display:block;padding-top:16px}.side{display:none}select.jump{display:block}article h1{font-size:23px}
+header.top .hide-s{display:none}}
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:38px;margin:0 0 10px;line-height:1.25}.hero h1 b{color:var(--acc)}
+.hero p{margin:6px 0;color:#c9d4e0;max-width:780px}.hero p strong{color:#fff}.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .main{background:var(--acc);color:#fff}.cta .sub{border:1px solid #ffffff66;color:#fff}
+section{padding:36px 0 8px}section h2{font-size:24px;margin:0 0 6px}section .lead{color:var(--sub);margin:0 0 18px}
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.toc a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:var(--ink);
+background:var(--card);border:1px solid var(--line)}
+.toc a:hover{border-color:var(--acc)}
+.toc img{width:96px;height:58px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:6px;background:#fff;flex:none}
+.toc .noimg{width:96px;height:58px;border-radius:6px;background:var(--code);flex:none}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}.dl b{font-family:Consolas,monospace}.dl small{display:block;color:var(--sub)}
+footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+@media (max-width:600px){.hero h1{font-size:28px}.toc{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><b>리눅스</b> 터미널 기초</a><span class="sp"></span>
+<a class="btn hide-s" href="../guide/ch00.html">처음부터</a>
+<a class="btn" href="../index.html#chapters">목차</a>
+<a class="btn" href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a>
+<a class="btn" href="https://github.com/sinaboro/linux-terminal-basics" target="_blank">GitHub</a>
+</div></header>
+<div class="doc">
+<nav class="side"><a href="ch00.html">0장 과정 안내와 실습 준비</a><a href="ch01.html">1장 터미널과 명령의 모양</a><a href="ch02.html" class=on>2장 파일과 디렉터리</a><a href="ch03.html">3장 파일 내용 보기와 편집</a><a href="ch04.html">4장 찾기와 텍스트 처리</a><a href="ch05.html">5장 사용자와 권한</a><a href="ch06.html">6장 패키지와 프로세스</a><a href="ch07.html">7장 환경 변수와 셸 설정</a><a href="ch08.html">8장 네트워크와 원격 접속</a><a href="ch09.html">9장 셸 스크립트와 종합 실습</a><a href="appA.html">부록 A 기타 명령어</a><a href="appB.html">부록 B 명령어 한눈에 보기</a><a href="appC.html">부록 C 오류 해결</a><a href="appD.html">부록 D 용어 풀이</a><a href="appE.html">부록 E 확인 문제와 실습 풀이</a><div class="pdf"><a href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">📕 PDF 교안 (인쇄용)</a></div></nav>
+<article>
+<select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장 과정 안내와 실습 준비</option><option value="ch01.html">1장 터미널과 명령의 모양</option><option value="ch02.html" selected>2장 파일과 디렉터리</option><option value="ch03.html">3장 파일 내용 보기와 편집</option><option value="ch04.html">4장 찾기와 텍스트 처리</option><option value="ch05.html">5장 사용자와 권한</option><option value="ch06.html">6장 패키지와 프로세스</option><option value="ch07.html">7장 환경 변수와 셸 설정</option><option value="ch08.html">8장 네트워크와 원격 접속</option><option value="ch09.html">9장 셸 스크립트와 종합 실습</option><option value="appA.html">부록 A 기타 명령어</option><option value="appB.html">부록 B 명령어 한눈에 보기</option><option value="appC.html">부록 C 오류 해결</option><option value="appD.html">부록 D 용어 풀이</option><option value="appE.html">부록 E 확인 문제와 실습 풀이</option></select>
+<h1 id="2장-파일과-디렉터리">2장. 파일과 디렉터리</h1>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li>리눅스의 폴더 구조(<code>/</code> 에서 시작하는 나무)를 이해한다.</li>
+<li>절대 경로와 상대 경로로 원하는 곳을 가리킨다.</li>
+<li><code>pwd</code> <code>ls</code> <code>cd</code> 로 둘러보고, <code>mkdir</code> <code>touch</code> <code>cp</code> <code>mv</code> <code>rm</code> 으로 파일과 폴더를 다룬다.</li>
+<li><code>*</code> 같은 와일드카드로 여러 파일을 한 번에 다룬다.</li>
+</ul>
+<h2 id="2-1-리눅스의-폴더-구조">2-1. 리눅스의 폴더 구조</h2>
+<p>리눅스에서는 폴더를 <strong>디렉터리(directory)</strong> 라고 부른다. 이 교안에서도 두 말을 섞어 쓴다.</p>
+<p>Windows 는 <code>C:\</code>, <code>D:\</code> 처럼 드라이브마다 따로 시작하지만, 리눅스는 모든 것이 <strong><code>/</code> (루트, root)</strong> 하나에서 시작하는 나무 모양이다.</p>
+<figure><a href="../images/fig_tree.png" target="_blank"><img src="../images/fig_tree.png" alt="리눅스 디렉터리 나무 - 모든 경로는 / 에서 시작한다" loading="lazy"></a><figcaption>리눅스 디렉터리 나무 - 모든 경로는 / 에서 시작한다</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>디렉터리</th>
+<th>들어 있는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/home/hong</code></td>
+<td><strong>hong 의 홈 디렉터리.</strong> 내 파일은 여기에 둔다. <code>~</code> 로 줄여 쓴다</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>설정 파일 (예: <code>/etc/hostname</code>, <code>/etc/passwd</code>)</td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>프로그램이 남기는 기록(로그)</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>잠깐 쓰는 임시 파일. 다시 시작하면 지워질 수 있다</td>
+</tr>
+<tr>
+<td><code>/usr/bin</code></td>
+<td><code>ls</code>, <code>cp</code> 같은 명령(프로그램) 파일</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>관리자(root)의 홈 디렉터리</td>
+</tr>
+<tr>
+<td><code>/mnt/c</code></td>
+<td>(WSL 에서만) Windows 의 C 드라이브</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p>Windows 와 다른 점: 경로 구분 글자가 <code>\</code> 가 아니라 <strong><code>/</code></strong> 다. 그리고 1장에서 본 것처럼 <strong>대소문자를 가린다.</strong> <code>Memo.txt</code> 와 <code>memo.txt</code> 는 다른 파일이다.</p>
+</blockquote>
+<h2 id="2-2-지금-어디에-있나---pwd">2-2. 지금 어디에 있나 - pwd</h2>
+<pre><code class="language-bash">pwd                  # print working directory: 지금 있는 디렉터리의 전체 경로
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ pwd
+/home/hong
+</code></pre>
+<p>터미널을 열면 늘 <strong>홈 디렉터리</strong>에서 시작한다. 프롬프트의 <code>~</code> 가 <code>/home/hong</code> 이다.</p>
+<h2 id="2-3-무엇이-있나---ls">2-3. 무엇이 있나 - ls</h2>
+<pre><code class="language-bash">ls                   # 지금 디렉터리의 목록
+ls linux-lab         # 다른 디렉터리의 목록 (인자로 위치를 준다)
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ ls
+linux-lab  linux-terminal-basics
+hong@mypc:~$ ls linux-lab
+README.txt  docs  fruits.txt  logs  memo.txt  students.csv
+</code></pre>
+<p>WSL 터미널에서는 디렉터리가 <strong>파란색</strong>, 파일은 흰색으로 보인다. 교안의 결과 상자에는 색이 없으므로, 디렉터리를 알아보려면 아래 <code>-l</code> 옵션의 맨 앞 글자(<code>d</code>)나 <code>-F</code> 옵션을 쓴다.</p>
+<h3 id="자주-쓰는-ls-옵션">자주 쓰는 ls 옵션</h3>
+<pre><code class="language-bash">ls -l linux-lab      # -l (long): 자세히. 권한, 주인, 크기, 고친 시각까지
+ls -a                # -a (all): 숨김 파일까지. 이름이 . 으로 시작하면 숨김 파일이다
+ls -lh linux-lab/logs   # -h (human): 크기를 K, M 처럼 읽기 쉽게
+ls -F linux-lab      # -F: 디렉터리 뒤에 / 를 붙여 준다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ ls -l linux-lab
+total 24
+-rw-r--r-- 1 hong hong  416 Dec  1 10:02 README.txt
+drwxr-xr-x 3 hong hong 4096 Dec  1 10:02 docs
+-rw-r--r-- 1 hong hong   76 Dec  1 10:02 fruits.txt
+drwxr-xr-x 2 hong hong 4096 Dec  1 10:02 logs
+-rw-r--r-- 1 hong hong  176 Dec  1 10:02 memo.txt
+-rw-r--r-- 1 hong hong  138 Dec  1 10:02 students.csv
+hong@mypc:~$ ls -a
+.  ..  .bash_logout  .bashrc  .profile  linux-lab  linux-terminal-basics
+hong@mypc:~$ ls -lh linux-lab/logs
+total 8.0K
+-rw-r--r-- 1 hong hong 3.0K Dec  1 10:02 access.log
+-rw-r--r-- 1 hong hong 1.5K Dec  1 10:02 app.log
+hong@mypc:~$ ls -F linux-lab
+README.txt  docs/  fruits.txt  logs/  memo.txt  students.csv
+</code></pre>
+<p><code>ls -l</code> 의 한 줄은 다음과 같이 읽는다. 맨 앞 열 글자(권한)는 5장에서 자세히 본다.</p>
+<figure><a href="../images/fig_ls_l.png" target="_blank"><img src="../images/fig_ls_l.png" alt="ls -l 한 줄 읽기" loading="lazy"></a><figcaption>ls -l 한 줄 읽기</figcaption></figure>
+<blockquote class="note">
+<p><code>ls -a</code> 에 보이는 <code>.</code> 은 <strong>지금 디렉터리</strong>, <code>..</code> 은 <strong>한 단계 위 디렉터리</strong>를 뜻한다. 아래 <code>cd</code> 에서 쓴다. <code>.bashrc</code> 같은 숨김 파일은 설정 파일이다 (7장).</p>
+</blockquote>
+<h2 id="2-4-경로---절대-경로와-상대-경로">2-4. 경로 - 절대 경로와 상대 경로</h2>
+<p>파일의 위치를 적는 방법은 두 가지다.</p>
+<figure><a href="../images/fig_path.png" target="_blank"><img src="../images/fig_path.png" alt="절대 경로는 / 에서, 상대 경로는 지금 위치에서 출발한다" loading="lazy"></a><figcaption>절대 경로는 / 에서, 상대 경로는 지금 위치에서 출발한다</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>종류</th>
+<th>모양</th>
+<th>예</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>절대 경로</strong></td>
+<td><code>/</code> 로 시작</td>
+<td><code>/home/hong/linux-lab/memo.txt</code></td>
+<td>어디에 있든 같은 곳을 가리킨다</td>
+</tr>
+<tr>
+<td><strong>상대 경로</strong></td>
+<td><code>/</code> 없이 시작</td>
+<td><code>linux-lab/memo.txt</code></td>
+<td><strong>지금 위치</strong>에서 출발한다</td>
+</tr>
+<tr>
+<td></td>
+<td><code>~</code> 로 시작</td>
+<td><code>~/linux-lab/memo.txt</code></td>
+<td>내 홈에서 출발한다 (절대 경로와 같다)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>..</code> 로 시작</td>
+<td><code>../memo.txt</code></td>
+<td>한 단계 위에서 출발한다</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-5-옮겨-다니기---cd">2-5. 옮겨 다니기 - cd</h2>
+<p><code>cd</code> (change directory) 로 다른 디렉터리로 간다. 이동하면 <strong>프롬프트의 경로가 바뀐다.</strong></p>
+<pre><code class="language-bash">cd linux-lab         # 상대 경로로 들어가기
+pwd
+cd logs              # 한 단계 더 들어가기
+pwd
+cd ..                # 한 단계 위로
+pwd
+cd /var/log          # 절대 경로로 가기
+pwd
+cd                   # 인자 없이: 홈으로 (cd ~ 와 같다)
+pwd
+cd -                 # 바로 전에 있던 곳으로 돌아가기
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ cd linux-lab
+hong@mypc:~/linux-lab$ pwd
+/home/hong/linux-lab
+hong@mypc:~/linux-lab$ cd logs
+hong@mypc:~/linux-lab/logs$ pwd
+/home/hong/linux-lab/logs
+hong@mypc:~/linux-lab/logs$ cd ..
+hong@mypc:~/linux-lab$ pwd
+/home/hong/linux-lab
+hong@mypc:~/linux-lab$ cd /var/log
+hong@mypc:/var/log$ pwd
+/var/log
+hong@mypc:/var/log$ cd
+hong@mypc:~$ pwd
+/home/hong
+hong@mypc:~$ cd -
+/var/log
+</code></pre>
+<blockquote class="note">
+<p><strong>cd 와 Tab</strong> - <code>cd li</code> 까지 치고 Tab 을 누르면 <code>cd linux-lab/</code> 로 완성된다. 디렉터리 이름 뒤의 <code>/</code> 는 있어도 되고 없어도 된다.</p>
+</blockquote>
+<p>가 본 곳의 내용을 보려고 매번 <code>cd</code> 할 필요는 없다. <code>ls /etc</code> 처럼 <strong>경로를 인자로</strong> 주면 그 자리에서 볼 수 있다.</p>
+<h2 id="2-6-만들기---mkdir-touch">2-6. 만들기 - mkdir, touch</h2>
+<pre><code class="language-bash">cd ~/linux-lab
+mkdir work                    # work 디렉터리 만들기
+mkdir -p work/2026/12         # -p (parents): 중간 디렉터리(2026)까지 한꺼번에 만든다
+touch work/hello.txt          # 빈 파일 만들기 (이미 있으면 고친 시각만 지금으로 바꾼다)
+ls -R work                    # -R (recursive): 안쪽 디렉터리까지 모두 보여 준다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:/var/log$ cd ~/linux-lab
+hong@mypc:~/linux-lab$ mkdir work
+hong@mypc:~/linux-lab$ mkdir -p work/2026/12
+hong@mypc:~/linux-lab$ touch work/hello.txt
+hong@mypc:~/linux-lab$ ls -R work
+work:
+2026  hello.txt
+
+work/2026:
+12
+
+work/2026/12:
+</code></pre>
+<p><code>-p</code> 없이 <code>mkdir work/2027/01</code> 처럼 없는 중간 디렉터리를 거쳐 만들려고 하면 오류가 난다.</p>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ mkdir work/2027/01
+mkdir: No such file or directory
+</code></pre>
+<blockquote class="note">
+<p><strong>이름 짓기 규칙</strong> - 파일·디렉터리 이름에는 <strong>빈칸과 한글을 피하고</strong> 영어 소문자, 숫자, <code>-</code>, <code>_</code> 를 쓰자. 빈칸이 있으면 명령마다 따옴표로 감싸야 해서 실수가 잦다. (<code>mkdir "my work"</code> 처럼)</p>
+</blockquote>
+<h2 id="2-7-복사하기---cp">2-7. 복사하기 - cp</h2>
+<pre><code class="language-bash">cp memo.txt work/                  # 파일을 디렉터리 안으로 복사 (이름은 그대로)
+cp memo.txt work/memo_backup.txt   # 다른 이름으로 복사
+cp -r docs work/docs_copy          # -r (recursive): 디렉터리는 안의 것까지 통째로 복사해야 하므로 -r 이 필요하다
+ls work
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ cp memo.txt work/
+hong@mypc:~/linux-lab$ cp memo.txt work/memo_backup.txt
+hong@mypc:~/linux-lab$ cp -r docs work/docs_copy
+hong@mypc:~/linux-lab$ ls work
+2026  docs_copy  hello.txt  memo.txt  memo_backup.txt
+</code></pre>
+<p><code>-r</code> 없이 디렉터리를 복사하면 거절당한다.</p>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ cp docs work/docs2
+cp: -r not specified; omitting directory 'docs'
+</code></pre>
+<blockquote class="note">
+<p><strong>조심!</strong> 복사할 곳에 같은 이름의 파일이 있으면 <code>cp</code> 는 <strong>묻지 않고 덮어쓴다.</strong> 걱정되면 <code>cp -i</code> (interactive) 를 쓰자. 덮어쓰기 전에 <code>overwrite?</code> 하고 묻는다.</p>
+</blockquote>
+<h2 id="2-8-옮기기와-이름-바꾸기---mv">2-8. 옮기기와 이름 바꾸기 - mv</h2>
+<p><code>mv</code> (move) 는 옮기기와 이름 바꾸기를 함께 한다. 리눅스에는 "이름 바꾸기" 명령이 따로 없다. <strong>같은 디렉터리 안에서 옮기면 이름이 바뀐다.</strong></p>
+<pre><code class="language-bash">mv work/hello.txt work/hi.txt      # 이름 바꾸기
+mv work/memo_backup.txt work/2026  # 다른 디렉터리로 옮기기
+mv work/docs_copy work/old_docs    # 디렉터리도 -r 없이 그대로 옮기고 이름을 바꿀 수 있다
+ls -R work
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ mv work/hello.txt work/hi.txt
+hong@mypc:~/linux-lab$ mv work/memo_backup.txt work/2026
+hong@mypc:~/linux-lab$ mv work/docs_copy work/old_docs
+hong@mypc:~/linux-lab$ ls -R work
+work:
+2026  hi.txt  memo.txt  old_docs
+
+work/2026:
+12  memo_backup.txt
+
+work/2026/12:
+
+work/old_docs:
+images  notes.md  report_2025.txt  report_2026.txt
+
+work/old_docs/images:
+logo.png  photo.jpg
+</code></pre>
+<h2 id="2-9-지우기---rm-rmdir">2-9. 지우기 - rm, rmdir</h2>
+<pre><code class="language-bash">rm work/hi.txt                 # 파일 지우기
+rmdir work/2026/12             # 빈 디렉터리 지우기
+rm -r work/old_docs            # -r: 디렉터리를 안의 것까지 통째로 지우기
+ls -R work
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ rm work/hi.txt
+hong@mypc:~/linux-lab$ rmdir work/2026/12
+hong@mypc:~/linux-lab$ rm -r work/old_docs
+hong@mypc:~/linux-lab$ ls -R work
+work:
+2026  memo.txt
+
+work/2026:
+memo_backup.txt
+</code></pre>
+<blockquote class="note">
+<p><strong>휴지통이 없다.</strong> <code>rm</code> 으로 지운 파일은 되살릴 수 없다. 특히 <code>rm -rf</code> (<code>-f</code> 는 묻지도 경고하지도 않기) 는 아주 위험하다. 지우기 전에 <code>ls</code> 로 무엇이 지워질지 먼저 보고, 익숙해질 때까지는 <code>rm -i</code> 로 하나씩 확인하자.</p>
+</blockquote>
+<p><code>rm -i</code> 는 지울 때마다 묻는다. <code>y</code> 를 치면 지우고, <code>n</code> 을 치면 남긴다.</p>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ rm -i work/memo.txt
+rm: remove regular file 'work/memo.txt'? n
+hong@mypc:~/linux-lab$ ls work
+2026  memo.txt
+</code></pre>
+<h2 id="2-10-와일드카드---여러-파일을-한-번에">2-10. 와일드카드 - 여러 파일을 한 번에</h2>
+<p>파일 이름 자리에 특별한 글자를 쓰면 셸이 <strong>맞는 파일 이름들로 바꿔서</strong> 명령에 넘겨준다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>글자</th>
+<th>뜻</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>아무 글자나 몇 개든 (0개도)</td>
+<td><code>*.txt</code> → <code>.txt</code> 로 끝나는 모든 파일</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>아무 글자 딱 하나</td>
+<td><code>report_202?.txt</code></td>
+</tr>
+<tr>
+<td><code>[ ]</code></td>
+<td>대괄호 안의 글자 중 하나</td>
+<td><code>report_202[56].txt</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-bash">ls *.txt                    # 지금 디렉터리의 .txt 파일
+ls docs/report_*            # report_ 로 시작하는 파일
+mkdir -p work/reports
+cp docs/report_*.txt work/reports/   # 한 번에 여러 파일 복사
+ls work/reports
+echo docs/*                 # echo 로 셸이 * 를 무엇으로 바꾸는지 미리 볼 수 있다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ ls *.txt
+README.txt  fruits.txt  memo.txt
+hong@mypc:~/linux-lab$ ls docs/report_*
+docs/report_2025.txt  docs/report_2026.txt
+hong@mypc:~/linux-lab$ mkdir -p work/reports
+hong@mypc:~/linux-lab$ cp docs/report_*.txt work/reports/
+hong@mypc:~/linux-lab$ ls work/reports
+report_2025.txt  report_2026.txt
+hong@mypc:~/linux-lab$ echo docs/*
+docs/images docs/notes.md docs/report_2025.txt docs/report_2026.txt
+</code></pre>
+<blockquote class="note">
+<p><code>rm *</code> 처럼 와일드카드로 지우기 전에는 <strong>같은 와일드카드로 <code>ls</code> 나 <code>echo</code> 를 먼저</strong> 해서 무엇이 지워질지 확인하는 습관을 들이자.</p>
+</blockquote>
+<h2 id="2-11-wsl-에서-windows-파일과-오가기">2-11. WSL 에서 Windows 파일과 오가기</h2>
+<ul>
+<li>리눅스에서 Windows 파일 보기: Windows 의 C 드라이브는 <code>/mnt/c</code> 에 있다. 예) <code>ls /mnt/c/Users</code></li>
+<li>Windows 탐색기로 리눅스 폴더 열기: 리눅스 터미널에서 <code>explorer.exe .</code> (<code>.</code> 은 지금 디렉터리)</li>
+<li>탐색기 왼쪽 아래 <strong>Linux → Ubuntu</strong> 에서도 리눅스 파일을 볼 수 있다.</li>
+</ul>
+<blockquote class="note">
+<p>실습 파일은 리눅스 쪽(<code>~</code> 아래)에 두자. <code>/mnt/c</code> 아래에서 작업하면 느리고, 줄 끝 글자(CRLF) 문제로 9장의 스크립트가 깨질 수 있다.</p>
+</blockquote>
+<h2 id="2-12-실습---실습-폴더-정리하기">2-12. 실습 - 실습 폴더 정리하기</h2>
+<p><code>~/linux-lab</code> 안에서 다음을 해 보자. 풀이는 부록 E 에 있다.</p>
+<ol>
+<li><code>~/linux-lab/project</code> 디렉터리를 만들고, 그 안에 <code>src</code>, <code>backup</code> 디렉터리를 <strong>명령 한 번에</strong> 만든다.</li>
+<li><code>memo.txt</code> 를 <code>project/src</code> 로 복사한다.</li>
+<li><code>project/src/memo.txt</code> 의 이름을 <code>todo.txt</code> 로 바꾼다.</li>
+<li><code>docs</code> 디렉터리를 통째로 <code>project/backup</code> 안에 복사한다.</li>
+<li><code>ls -R project</code> 로 결과를 확인한다.</li>
+<li>다 됐으면 <code>project</code> 디렉터리를 통째로 지운다.</li>
+</ol>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ mkdir -p project/src project/backup
+hong@mypc:~/linux-lab$ cp memo.txt project/src/
+hong@mypc:~/linux-lab$ mv project/src/memo.txt project/src/todo.txt
+hong@mypc:~/linux-lab$ cp -r docs project/backup/
+hong@mypc:~/linux-lab$ ls -R project
+project:
+backup  src
+
+project/backup:
+docs
+
+project/backup/docs:
+images  notes.md  report_2025.txt  report_2026.txt
+
+project/backup/docs/images:
+logo.png  photo.jpg
+
+project/src:
+todo.txt
+hong@mypc:~/linux-lab$ rm -r project
+hong@mypc:~/linux-lab$ ls
+README.txt  docs  fruits.txt  logs  memo.txt  students.csv  work
+</code></pre>
+<h2 id="정리">정리</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+<th>자주 쓰는 옵션</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>지금 위치</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>목록</td>
+<td><code>-l</code> 자세히, <code>-a</code> 숨김 포함, <code>-h</code> 크기 읽기 쉽게, <code>-R</code> 안쪽까지</td>
+</tr>
+<tr>
+<td><code>cd</code></td>
+<td>이동</td>
+<td><code>..</code> 위로, <code>~</code> 홈, <code>-</code> 전에 있던 곳</td>
+</tr>
+<tr>
+<td><code>mkdir</code></td>
+<td>디렉터리 만들기</td>
+<td><code>-p</code> 중간까지</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td>빈 파일 만들기</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cp</code></td>
+<td>복사</td>
+<td><code>-r</code> 디렉터리, <code>-i</code> 덮어쓰기 전 묻기</td>
+</tr>
+<tr>
+<td><code>mv</code></td>
+<td>옮기기, 이름 바꾸기</td>
+<td><code>-i</code></td>
+</tr>
+<tr>
+<td><code>rm</code></td>
+<td>지우기 (되살릴 수 없음)</td>
+<td><code>-r</code> 디렉터리, <code>-i</code> 묻기</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="확인-문제">확인 문제</h2>
+<ol>
+<li>지금 위치가 <code>/home/hong/linux-lab/logs</code> 일 때, <code>cd ../docs</code> 를 하면 어디로 가는가?</li>
+<li><code>cp docs backup</code> 이 거절되었다. 무엇을 빠뜨렸나?</li>
+<li><code>a.txt</code> 의 이름을 <code>b.txt</code> 로 바꾸는 명령은?</li>
+<li><code>mkdir a/b/c</code> 가 <code>No such file or directory</code> 로 실패했다. 어떻게 고칠까?</li>
+<li><code>rm *.log</code> 를 치기 전에 무엇이 지워질지 확인하려면?</li>
+</ol>
+<nav class="pager"><a href="ch01.html"><small>← 이전</small>1장 터미널과 명령의 모양</a><a class="next" href="ch03.html"><small>다음 →</small>3장 파일 내용 보기와 편집</a></nav>
+</article></div>
+<footer>리눅스 터미널 기초 · 강사 김대철 · <a href="https://github.com/sinaboro/linux-terminal-basics">GitHub</a></footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
+<script>
+document.querySelectorAll('pre code').forEach(function(el){
+  if(window.hljs && !/language-(text|plaintext)/.test(el.className)){ try{ hljs.highlightElement(el); }catch(e){} }
+  var b=document.createElement('button'); b.className='copy'; b.textContent='복사';
+  b.onclick=function(){                       // 코드 상자의 글자를 그대로 클립보드에 복사
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      b.textContent='복사됨'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); },1500);
+    });
+  };
+  el.parentNode.appendChild(b);
+});
+</script>
+</body></html>

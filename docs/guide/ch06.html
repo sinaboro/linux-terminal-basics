@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6장. 패키지와 프로세스 - 리눅스 터미널 기초</title>
+<meta name="description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:title" content="6장. 패키지와 프로세스 - 리눅스 터미널 기초"><meta property="og:description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:image" content="https://sinaboro.github.io/linux-terminal-basics/images/term_nano.png"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23e95420%27/%3E%3Ctext%20x%3D%2712%27%20y%3D%2717%27%20font-size%3D%2712%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27monospace%27%20font-weight%3D%27bold%27%3E%26gt%3B_%3C/text%3E%3C/svg%3E">
+<script>
+if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}
+</script>
+<style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f2a37;--acc:#e95420;--acc2:#c34113;
+--note:#fff7e8;--noteline:#e8890c;--code:#f3f5f7;--out:#fbfbf3;--link:#0969da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6edf3;--sub:#9da7b3;--line:#30363d;--bg:#0f141a;
+--card:#161b22;--navy:#0b1017;--note:#2a2312;--noteline:#c77a12;--code:#1b222b;--out:#1d1f16;--link:#58a6ff;--acc2:#e95420}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--link)}img{max-width:100%;height:auto}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+header.top a{color:#fff;text-decoration:none}.logo{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo b{color:var(--acc)}
+header.top .sp{flex:1}header.top .btn{font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 16px 60px;max-width:1180px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.45}
+.side a.on{background:var(--acc);color:#fff;font-weight:700}.side a:hover:not(.on){background:var(--line)}
+.side .pdf{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+article{min-width:0}
+article h1{font-size:28px;line-height:1.35;margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--acc)}
+article h2{font-size:22px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc2)}
+article h3{font-size:18px;margin:28px 0 8px}
+figure{margin:18px 0;text-align:center}.heroimg img{max-width:760px;width:100%}figure img{border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
+blockquote.note p{margin:6px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+p.where{margin:18px 0 -8px;font-size:14px;color:var(--sub)}p.where b{color:#1d5fa8;margin-right:6px}
+.file,.out{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
+background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,"Malgun Gothic",monospace}
+.out{background:#6b6b4e;color:#fff;width:max-content}
+.file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
+.file+pre,.out+pre{border-top-left-radius:0;margin-top:6px}.file+pre{border-top-right-radius:0}
+.out+pre{background:var(--out)}
+pre{position:relative;background:var(--code);padding:34px 14px 12px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre{line-height:1.55}pre code{display:block;background:none;padding:0;font-size:14px;line-height:1.55}
+pre code.hljs{padding:0!important;background:none!important}
+.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);
+background:var(--card);color:var(--ink);cursor:pointer;opacity:.85}.copy:hover{opacity:1}.copy.ok{background:#2da44e;color:#fff;border-color:#2da44e}
+.pager{display:flex;gap:12px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a small{display:block;color:var(--sub)}.pager .next{text-align:right}
+select.jump{display:none;width:100%;font-size:16px;padding:8px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:860px){.doc{display:block;padding-top:16px}.side{display:none}select.jump{display:block}article h1{font-size:23px}
+header.top .hide-s{display:none}}
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:38px;margin:0 0 10px;line-height:1.25}.hero h1 b{color:var(--acc)}
+.hero p{margin:6px 0;color:#c9d4e0;max-width:780px}.hero p strong{color:#fff}.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .main{background:var(--acc);color:#fff}.cta .sub{border:1px solid #ffffff66;color:#fff}
+section{padding:36px 0 8px}section h2{font-size:24px;margin:0 0 6px}section .lead{color:var(--sub);margin:0 0 18px}
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.toc a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:var(--ink);
+background:var(--card);border:1px solid var(--line)}
+.toc a:hover{border-color:var(--acc)}
+.toc img{width:96px;height:58px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:6px;background:#fff;flex:none}
+.toc .noimg{width:96px;height:58px;border-radius:6px;background:var(--code);flex:none}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}.dl b{font-family:Consolas,monospace}.dl small{display:block;color:var(--sub)}
+footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+@media (max-width:600px){.hero h1{font-size:28px}.toc{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><b>리눅스</b> 터미널 기초</a><span class="sp"></span>
+<a class="btn hide-s" href="../guide/ch00.html">처음부터</a>
+<a class="btn" href="../index.html#chapters">목차</a>
+<a class="btn" href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a>
+<a class="btn" href="https://github.com/sinaboro/linux-terminal-basics" target="_blank">GitHub</a>
+</div></header>
+<div class="doc">
+<nav class="side"><a href="ch00.html">0장 과정 안내와 실습 준비</a><a href="ch01.html">1장 터미널과 명령의 모양</a><a href="ch02.html">2장 파일과 디렉터리</a><a href="ch03.html">3장 파일 내용 보기와 편집</a><a href="ch04.html">4장 찾기와 텍스트 처리</a><a href="ch05.html">5장 사용자와 권한</a><a href="ch06.html" class=on>6장 패키지와 프로세스</a><a href="ch07.html">7장 환경 변수와 셸 설정</a><a href="ch08.html">8장 네트워크와 원격 접속</a><a href="ch09.html">9장 셸 스크립트와 종합 실습</a><a href="appA.html">부록 A 기타 명령어</a><a href="appB.html">부록 B 명령어 한눈에 보기</a><a href="appC.html">부록 C 오류 해결</a><a href="appD.html">부록 D 용어 풀이</a><a href="appE.html">부록 E 확인 문제와 실습 풀이</a><div class="pdf"><a href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">📕 PDF 교안 (인쇄용)</a></div></nav>
+<article>
+<select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장 과정 안내와 실습 준비</option><option value="ch01.html">1장 터미널과 명령의 모양</option><option value="ch02.html">2장 파일과 디렉터리</option><option value="ch03.html">3장 파일 내용 보기와 편집</option><option value="ch04.html">4장 찾기와 텍스트 처리</option><option value="ch05.html">5장 사용자와 권한</option><option value="ch06.html" selected>6장 패키지와 프로세스</option><option value="ch07.html">7장 환경 변수와 셸 설정</option><option value="ch08.html">8장 네트워크와 원격 접속</option><option value="ch09.html">9장 셸 스크립트와 종합 실습</option><option value="appA.html">부록 A 기타 명령어</option><option value="appB.html">부록 B 명령어 한눈에 보기</option><option value="appC.html">부록 C 오류 해결</option><option value="appD.html">부록 D 용어 풀이</option><option value="appE.html">부록 E 확인 문제와 실습 풀이</option></select>
+<h1 id="6장-패키지와-프로세스">6장. 패키지와 프로세스</h1>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li><code>apt</code> 로 프로그램(패키지)을 찾고, 설치하고, 지운다.</li>
+<li>실행 중인 프로그램(프로세스)을 <code>ps</code>, <code>top</code> 으로 보고 <code>kill</code> 로 끝낸다.</li>
+<li>명령을 뒤에서(백그라운드) 돌리고 다시 앞으로 불러온다.</li>
+<li><code>systemctl</code> 로 서버 프로그램(서비스)을 켜고, 끄고, 상태를 본다.</li>
+</ul>
+<h2 id="6-1-패키지와-apt">6-1. 패키지와 apt</h2>
+<p>Windows 에서는 프로그램을 설치하려면 웹 사이트에서 설치 파일을 받아 실행한다. 우분투에서는 <strong><code>apt</code></strong> 명령 하나로 공식 <strong>저장소</strong>에서 받아 설치한다. 설치 단위를 <strong>패키지(package)</strong> 라고 부른다.</p>
+<figure><a href="../images/fig_apt.png" target="_blank"><img src="../images/fig_apt.png" alt="apt 는 Ubuntu 저장소에서 패키지를 내려받아 설치한다" loading="lazy"></a><figcaption>apt 는 Ubuntu 저장소에서 패키지를 내려받아 설치한다</figcaption></figure>
+<p>설치나 삭제는 시스템을 바꾸는 일이라 <strong>sudo</strong> 가 필요하다.</p>
+<h3 id="1단계---목록-새로-받기-apt-update">1단계 - 목록 새로 받기: apt update</h3>
+<pre><code class="language-bash">sudo apt update              # 저장소에 어떤 패키지(새 버전)가 있는지 &quot;목록&quot; 을 새로 받는다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ sudo apt update
+[sudo: authenticate] Password:
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:2 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [940 kB]
+Get:3 http://security.ubuntu.com/ubuntu resolute-security/main amd64 c-n-f Metadata [4616 B]
+Get:4 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [286 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 c-n-f Metadata [3552 B]
+Get:6 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [758 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 c-n-f Metadata [396 B]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [24.6 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 c-n-f Metadata [120 B]
+Get:10 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 c-n-f Metadata [32.4 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute/universe amd64 c-n-f Metadata [313 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 c-n-f Metadata [388 B]
+Get:19 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:20 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 c-n-f Metadata [8276 B]
+Get:21 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1143 kB]
+Get:22 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 c-n-f Metadata [5756 B]
+Get:23 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [508 kB]
+Get:24 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 c-n-f Metadata [4704 B]
+Get:25 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [788 kB]
+Get:26 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 c-n-f Metadata [392 B]
+Get:27 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [26.1 kB]
+Get:28 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 c-n-f Metadata [256 B]
+Get:29 http://archive.ubuntu.com/ubuntu resolute-backports/main amd64 c-n-f Metadata [112 B]
+Get:30 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Get:31 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 c-n-f Metadata [116 B]
+Get:32 http://archive.ubuntu.com/ubuntu resolute-backports/restricted amd64 c-n-f Metadata [120 B]
+Get:33 http://archive.ubuntu.com/ubuntu resolute-backports/multiverse amd64 c-n-f Metadata [120 B]
+Fetched 27.9 MB in 7s (4201 kB/s)
+All packages are up to date.
+</code></pre>
+<p><code>apt update</code> 는 <strong>설치하는 것이 아니라 목록만</strong> 받는다. 설치하기 전에 늘 먼저 한 번 해 준다. (오래 안 했으면 설치할 때 <code>404 Not Found</code> 오류가 나기도 한다)</p>
+<h3 id="2단계---설치-apt-install">2단계 - 설치: apt install</h3>
+<p><code>tree</code> 는 디렉터리 구조를 나무 모양으로 보여 주는 프로그램이다. 아직 설치되어 있지 않다.</p>
+<pre><code class="language-bash">tree                         # 없는 명령이다. 우분투가 설치 방법을 알려 준다
+sudo apt install -y tree     # 설치 (-y: &quot;계속할까요?&quot; 에 자동으로 yes)
+tree linux-lab               # 이제 쓸 수 있다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ tree
+Command 'tree' not found, but can be installed with:
+sudo apt install tree
+hong@mypc:~$ sudo apt install -y tree
+Installing:
+  tree
+
+Summary:
+  Upgrading: 0, Installing: 1, Removing: 0, Not Upgrading: 0
+  Download size: 53.5 kB
+  Space needed: 125 kB / 1011 GB available
+
+Get:1 http://archive.ubuntu.com/ubuntu resolute/universe amd64 tree amd64 2.3.1-1 [53.5 kB]
+Fetched 53.5 kB in 0s (404 kB/s)
+Selecting previously unselected package tree.
+(Reading database ... 22343 files and directories currently installed.)
+Preparing to unpack .../tree_2.3.1-1_amd64.deb ...
+Unpacking tree (2.3.1-1) ...
+Setting up tree (2.3.1-1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+hong@mypc:~$ tree linux-lab
+linux-lab
+├── README.txt
+├── docs
+│   ├── images
+│   │   ├── logo.png
+│   │   └── photo.jpg
+│   ├── notes.md
+│   ├── report_2025.txt
+│   └── report_2026.txt
+├── fruits.txt
+├── logs
+│   ├── access.log
+│   └── app.log
+├── memo.txt
+└── students.csv
+
+4 directories, 11 files
+</code></pre>
+<blockquote class="note">
+<p><code>-y</code> 를 빼면 설치 전에 <code>Do you want to continue? [Y/n]</code> 하고 묻는다. 무엇이 설치되는지 확인하고 싶을 때는 <code>-y</code> 없이 하자.</p>
+</blockquote>
+<h3 id="찾기-정보-보기-지우기">찾기, 정보 보기, 지우기</h3>
+<pre><code class="language-bash">apt search &quot;^cowsay&quot;         # 이름이나 설명으로 찾기 (^ 는 &quot;이 글자로 시작&quot;)
+apt show tree                # 패키지 정보 (버전, 크기, 설명)
+sudo apt remove -y tree      # 지우기
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ apt search &quot;^cowsay&quot;
+cowsay/resolute 3.03+dfsg2-8build1 all
+  configurable talking cow
+
+cowsay-off/resolute 3.03+dfsg2-8build1 all
+  configurable talking cow (offensive cows)
+
+hong@mypc:~$ apt show tree
+Package: tree
+Version: 2.3.1-1
+Priority: optional
+Section: universe/utils
+Origin: Ubuntu
+Maintainer: Ubuntu Developers &lt;ubuntu-devel-discuss@lists.ubuntu.com&gt;
+Original-Maintainer: Florian Ernst &lt;florian@debian.org&gt;
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 125 kB
+Depends: libc6 (&gt;= 2.38)
+Homepage: http://oldmanprogrammer.net/source.php?dir=projects/tree
+Task: xubuntu-desktop, lubuntu-desktop, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgi&gt;
+Download-Size: 53.5 kB
+APT-Manual-Installed: yes
+APT-Sources: http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+Description: displays an indented directory tree, in color
+
+hong@mypc:~$ sudo apt remove -y tree
+REMOVING:
+  tree
+
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 1, Not Upgrading: 0
+  Freed space: 125 kB
+
+(Reading database ... 22350 files and directories currently installed.)
+Removing tree (2.3.1-1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sudo apt update</code></td>
+<td>패키지 목록 새로 받기 (설치 전에 먼저)</td>
+</tr>
+<tr>
+<td><code>sudo apt install -y 이름</code></td>
+<td>설치</td>
+</tr>
+<tr>
+<td><code>sudo apt remove 이름</code></td>
+<td>지우기 (<code>purge</code> 는 설정 파일까지)</td>
+</tr>
+<tr>
+<td><code>sudo apt upgrade</code></td>
+<td>설치된 패키지를 모두 새 버전으로</td>
+</tr>
+<tr>
+<td><code>apt search 낱말</code> / <code>apt show 이름</code></td>
+<td>찾기 / 정보 보기 (sudo 필요 없음)</td>
+</tr>
+<tr>
+<td><code>apt list --installed</code></td>
+<td>설치된 패키지 목록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-2-프로세스---실행-중인-프로그램">6-2. 프로세스 - 실행 중인 프로그램</h2>
+<p>디스크에 있는 프로그램 파일을 실행하면 메모리에 올라가 돌아간다. 이렇게 <strong>실행 중인 프로그램</strong>을 <strong>프로세스(process)</strong> 라고 한다. 같은 프로그램을 두 번 실행하면 프로세스가 두 개 생긴다. 프로세스마다 <strong>PID</strong> 라는 번호가 붙는다.</p>
+<pre><code class="language-bash">ps                           # 이 터미널에서 내가 실행한 프로세스
+ps aux | head -n 6           # 컴퓨터의 모든 프로세스 (a 모든 사용자, u 자세히, x 터미널 없는 것까지) 앞 6줄
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ ps
+    PID TTY          TIME CMD
+    102 pts/0    00:00:00 bash
+    836 pts/0    00:00:00 ps
+hong@mypc:~$ ps aux | head -n 6
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.3  0.0  23168 14612 ?        Ss   10:15   0:00 /sbin/init
+root          27  0.1  0.1  42144 16744 ?        S&lt;s  10:15   0:00 /usr/lib/systemd/systemd-journald
+systemd+      36  0.0  0.0  22304 14488 ?        Ss   10:15   0:00 /usr/lib/systemd/systemd-resolved
+message+      62  0.0  0.0   8668  5152 ?        Ss   10:15   0:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+root          64  0.0  0.0  17720  8564 ?        Ss   10:15   0:00 /usr/lib/systemd/systemd-logind
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>열</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>USER</code></td>
+<td>프로세스를 실행한 사용자</td>
+</tr>
+<tr>
+<td><code>PID</code></td>
+<td>프로세스 번호. <code>kill</code> 할 때 쓴다</td>
+</tr>
+<tr>
+<td><code>%CPU</code> <code>%MEM</code></td>
+<td>CPU, 메모리를 얼마나 쓰고 있나</td>
+</tr>
+<tr>
+<td><code>COMMAND</code></td>
+<td>실행한 명령</td>
+</tr>
+</tbody>
+</table></div>
+<p>특정 프로그램만 찾을 때는 4장의 파이프를 쓴다.</p>
+<pre><code class="language-bash">ps aux | grep bash           # bash 프로세스만 (grep bash 자신도 한 줄 나온다)
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ ps aux | grep bash
+hong         102  0.1  0.0   6236  5720 pts/0    Ss   10:15   0:00 -bash
+hong         916  0.0  0.0   4128  2340 pts/0    S+   10:16   0:00 grep --color=auto bash
+</code></pre>
+<h3 id="실시간으로-보기---top">실시간으로 보기 - top</h3>
+<pre><code class="language-bash">top                          # 몇 초마다 새로 그린다. q 로 나온다
+</code></pre>
+<figure><a href="../images/term_top.png" target="_blank"><img src="../images/term_top.png" alt="top 화면 - 위쪽은 전체 상태(CPU, 메모리), 아래는 자원을 많이 쓰는 프로세스부터" loading="lazy"></a><figcaption>top 화면 - 위쪽은 전체 상태(CPU, 메모리), 아래는 자원을 많이 쓰는 프로세스부터</figcaption></figure>
+<p>서버가 느려졌을 때 <strong>무엇이 CPU 나 메모리를 많이 쓰는지</strong> 볼 때 쓴다. <code>M</code> 을 누르면 메모리 순, <code>P</code> 를 누르면 CPU 순으로 정렬한다. <code>htop</code> 패키지를 설치하면 더 보기 좋은 화면을 쓸 수 있다.</p>
+<h2 id="6-3-프로세스-끝내기---kill">6-3. 프로세스 끝내기 - kill</h2>
+<p><code>kill PID</code> 는 그 번호의 프로세스에게 "끝내라" 는 신호를 보낸다. 연습을 위해 오래 걸리는 명령을 <strong>뒤에서</strong> 실행하자. 명령 끝에 <strong><code>&amp;</code></strong> 를 붙이면 프롬프트가 바로 돌아오고 명령은 뒤에서 돈다(<strong>백그라운드</strong>).</p>
+<pre><code class="language-bash">sleep 1000 &amp;                 # 1000초 기다리는 명령을 백그라운드로. [작업 번호] PID 가 나온다
+ps                           # sleep 이 돌고 있다
+kill 번호                     # 위에서 나온 PID (내 화면의 숫자를 쓴다)
+ps                           # 사라졌다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ sleep 1000 &amp;
+[1] 1098
+hong@mypc:~$ ps
+    PID TTY          TIME CMD
+    102 pts/0    00:00:00 bash
+   1098 pts/0    00:00:00 sleep
+   1120 pts/0    00:00:00 ps
+hong@mypc:~$ kill 1098
+[1]+  Terminated                 sleep 1000
+hong@mypc:~$ ps
+    PID TTY          TIME CMD
+    102 pts/0    00:00:00 bash
+   1171 pts/0    00:00:00 ps
+</code></pre>
+<p><code>Terminated</code> 는 kill 신호를 받고 끝났다는 알림이다. 보통의 <code>kill</code> 로 끝나지 않는 고집 센 프로세스는 <strong><code>kill -9 PID</code></strong> 로 강제로 끝낸다. 하지만 정리할 틈 없이 바로 죽이므로 마지막 수단으로만 쓴다.</p>
+<blockquote class="note">
+<p>이름으로 끝내려면 <code>pkill 이름</code> (예: <code>pkill sleep</code>). 같은 이름의 프로세스가 <strong>모두</strong> 끝나니 조심하자.</p>
+</blockquote>
+<h2 id="6-4-앞과-뒤---작업-관리">6-4. 앞과 뒤 - 작업 관리</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>하는 법</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>명령 &amp;</code></td>
+<td>처음부터 백그라운드로 실행</td>
+</tr>
+<tr>
+<td><code>Ctrl+Z</code></td>
+<td>앞에서 돌던 명령을 <strong>잠깐 멈춘다</strong> (끝낸 것이 아님)</td>
+</tr>
+<tr>
+<td><code>jobs</code></td>
+<td>이 터미널의 작업 목록</td>
+</tr>
+<tr>
+<td><code>bg</code> / <code>fg</code></td>
+<td>멈춘 작업을 뒤에서 / 앞에서 계속 돌린다 (<code>fg %2</code> 처럼 번호 지정)</td>
+</tr>
+<tr>
+<td><code>kill %1</code></td>
+<td>작업 번호 1 을 끝낸다</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-bash">sleep 500                    # 앞에서 실행 → 프롬프트가 안 돌아온다. Ctrl+Z 를 누른다
+jobs                         # Stopped (멈춤) 상태
+bg                           # 뒤에서 계속 돌게 한다
+jobs                         # Running
+kill %1                      # 작업 번호로 끝내기
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ sleep 500
+^Z
+[1]+  Stopped                    sleep 500
+hong@mypc:~$ jobs
+[1]+  Stopped                    sleep 500
+hong@mypc:~$ bg
+[1]+ sleep 500 &amp;
+hong@mypc:~$ jobs
+[1]+  Running                    sleep 500 &amp;
+hong@mypc:~$ kill %1
+[1]+  Terminated                 sleep 500
+hong@mypc:~$ jobs
+</code></pre>
+<blockquote class="note">
+<p><strong>Ctrl+C 와 Ctrl+Z 를 헷갈리지 말자.</strong> <code>Ctrl+C</code> 는 끝내기, <code>Ctrl+Z</code> 는 멈춰 두기다. <code>Ctrl+Z</code> 로 멈춘 프로그램은 그대로 남아 있다.</p>
+</blockquote>
+<h2 id="6-5-서비스---늘-켜져-있는-프로그램">6-5. 서비스 - 늘 켜져 있는 프로그램</h2>
+<p>웹 서버, 데이터베이스, ssh 서버처럼 <strong>컴퓨터가 켜져 있는 동안 늘 뒤에서 도는</strong> 프로그램을 <strong>서비스</strong>(또는 데몬)라고 한다. 우분투는 <strong>systemd</strong> 가 서비스를 관리하고, 우리는 <strong><code>systemctl</code></strong> 명령으로 부탁한다.</p>
+<blockquote class="note">
+<p><strong>WSL 에서 systemd 쓰기</strong> - 요즘 설치한 WSL Ubuntu 는 systemd 가 켜져 있다. <code>systemctl</code> 이 <code>System has not been booted with systemd</code> 라는 오류를 내면 부록 C 의 방법으로 켠다. AWS EC2 의 우분투는 처음부터 켜져 있다.</p>
+</blockquote>
+<p>웹 서버 <strong>nginx</strong> 를 설치해서 연습해 보자. 설치하면 바로 서비스로 등록되어 켜진다.</p>
+<pre><code class="language-bash">sudo apt install -y nginx            # 웹 서버 설치
+systemctl status nginx               # 상태 보기 (화면보다 길면 아래에 멈춘다. q 로 나온다)
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ sudo apt install -y nginx
+Installing:
+  nginx
+
+Installing dependencies:
+  nginx-common
+
+Suggested packages:
+  fcgiwrap  nginx-doc  ssl-cert
+
+Summary:
+  Upgrading: 0, Installing: 2, Removing: 0, Not Upgrading: 0
+  Download size: 659 kB
+  Space needed: 1866 kB / 1011 GB available
+
+Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 nginx-common all 1.28.3-2ubuntu1.14 [39.0 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 nginx amd64 1.28.3-2ubuntu1.14 [620 kB]
+Fetched 659 kB in 0s (1947 kB/s)
+Preconfiguring packages ...
+Selecting previously unselected package nginx-common.
+(Reading database ... 22343 files and directories currently installed.)
+Preparing to unpack .../nginx-common_1.28.3-2ubuntu1.14_all.deb ...
+Unpacking nginx-common (1.28.3-2ubuntu1.14) ...
+Selecting previously unselected package nginx.
+Preparing to unpack .../nginx_1.28.3-2ubuntu1.14_amd64.deb ...
+Unpacking nginx (1.28.3-2ubuntu1.14) ...
+Setting up nginx-common (1.28.3-2ubuntu1.14) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/nginx.service' → '/usr/lib/systemd/system/nginx.service'.
+Setting up nginx (1.28.3-2ubuntu1.14) ...
+ * Upgrading binary nginx                                                            [ OK ]
+Processing triggers for man-db (2.13.1-1build1) ...
+hong@mypc:~$ systemctl status nginx
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-01 10:16:54 KST; 2s ago
+ Invocation: df82d583fa854c91b467a6339188c7a1
+       Docs: man:nginx(8)
+    Process: 1592 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code&gt;
+    Process: 1594 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, &gt;
+   Main PID: 1626 (nginx)
+      Tasks: 7 (limit: 19145)
+     Memory: 6.1M (peak: 14.1M)
+        CPU: 49ms
+     CGroup: /docker/3d7cf2a08b5bb995d8d446e6012862500c7fd032db976625394539663ad42acf/syste&gt;
+             ├─1626 &quot;nginx: master process /usr/sbin/nginx -g daemon on; master_process on;&quot;
+             ├─1628 &quot;nginx: worker process&quot;
+             ├─1629 &quot;nginx: worker process&quot;
+             ├─1630 &quot;nginx: worker process&quot;
+             ├─1631 &quot;nginx: worker process&quot;
+             ├─1632 &quot;nginx: worker process&quot;
+             └─1633 &quot;nginx: worker process&quot;
+</code></pre>
+<p><code>Active: active (running)</code> 이면 돌고 있는 것이다. <code>enabled</code> 는 컴퓨터를 켤 때 <strong>자동으로 시작</strong>한다는 뜻이다.</p>
+<pre><code class="language-bash">sudo systemctl stop nginx            # 끄기
+systemctl is-active nginx            # 켜져 있나? (inactive = 꺼짐)
+sudo systemctl start nginx           # 켜기
+systemctl is-active nginx
+sudo systemctl restart nginx         # 다시 시작 (설정을 바꾼 뒤에)
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ sudo systemctl stop nginx
+hong@mypc:~$ systemctl is-active nginx
+inactive
+hong@mypc:~$ sudo systemctl start nginx
+hong@mypc:~$ systemctl is-active nginx
+active
+hong@mypc:~$ sudo systemctl restart nginx
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl status 이름</code></td>
+<td>상태와 최근 로그</td>
+</tr>
+<tr>
+<td><code>sudo systemctl start</code> / <code>stop</code> / <code>restart 이름</code></td>
+<td>켜기 / 끄기 / 다시 시작</td>
+</tr>
+<tr>
+<td><code>sudo systemctl enable</code> / <code>disable 이름</code></td>
+<td>부팅할 때 자동 시작 켜기 / 끄기</td>
+</tr>
+<tr>
+<td><code>journalctl -u 이름</code></td>
+<td>그 서비스의 로그 전체 (<code>-f</code> 를 붙이면 tail -f 처럼)</td>
+</tr>
+</tbody>
+</table></div>
+<p>nginx 가 정말 웹 페이지를 보여 주는지는 8장에서 <code>curl</code> 로 확인한다. (WSL 이라면 Windows 브라우저에서 http://localhost 를 열어도 nginx 환영 페이지가 보인다)</p>
+<h2 id="6-6-실습">6-6. 실습</h2>
+<ol>
+<li><code>htop</code> 패키지를 설치하고 실행해 보시오 (<code>q</code> 또는 <code>F10</code> 으로 나온다).</li>
+<li><code>sleep 300 &amp;</code> 를 두 번 실행한 뒤 <code>jobs</code> 로 확인하고, <code>pkill sleep</code> 으로 한꺼번에 끝내시오.</li>
+<li>nginx 를 끄고, 부팅할 때 자동으로 켜지지 않게(<code>disable</code>) 한 뒤 상태를 확인하시오. 확인했으면 다시 <code>enable</code> 하고 켜 두자(8장에서 쓴다).</li>
+</ol>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ sudo apt install -y htop
+Installing:
+  htop
+
+Suggested packages:
+  lm-sensors  lsof  strace
+
+Summary:
+  Upgrading: 0, Installing: 1, Removing: 0, Not Upgrading: 0
+  Download size: 177 kB
+  Space needed: 451 kB / 1011 GB available
+
+Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 htop amd64 3.4.1-5build2 [177 kB]
+Fetched 177 kB in 0s (418 kB/s)
+Selecting previously unselected package htop.
+(Reading database ... 22394 files and directories currently installed.)
+Preparing to unpack .../htop_3.4.1-5build2_amd64.deb ...
+Unpacking htop (3.4.1-5build2) ...
+Setting up htop (3.4.1-5build2) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+hong@mypc:~$ sleep 300 &amp;
+[1] 2032
+hong@mypc:~$ sleep 300 &amp;
+[2] 2054
+hong@mypc:~$ jobs
+[1]-  Running                    sleep 300 &amp;
+[2]+  Running                    sleep 300 &amp;
+hong@mypc:~$ pkill sleep
+[1]-  Terminated                 sleep 300
+[2]+  Terminated                 sleep 300
+hong@mypc:~$ jobs
+hong@mypc:~$ sudo systemctl stop nginx
+hong@mypc:~$ sudo systemctl disable nginx
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install disable nginx
+Removed '/etc/systemd/system/multi-user.target.wants/nginx.service'.
+hong@mypc:~$ systemctl status nginx
+○ nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; preset: enabled)
+     Active: inactive (dead)
+       Docs: man:nginx(8)
+hong@mypc:~$ sudo systemctl enable --now nginx
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Created symlink '/etc/systemd/system/multi-user.target.wants/nginx.service' → '/usr/lib/systemd/system/nginx.service'.
+hong@mypc:~$ systemctl is-active nginx
+active
+</code></pre>
+<h2 id="정리">정리</h2>
+<ul>
+<li>설치는 <code>sudo apt update</code> 다음 <code>sudo apt install -y 패키지</code>.</li>
+<li>실행 중인 프로그램 = 프로세스. <code>ps aux</code>, <code>top</code> 으로 보고 <code>kill PID</code> 로 끝낸다.</li>
+<li><code>명령 &amp;</code> 백그라운드, <code>Ctrl+Z</code> 멈춤, <code>jobs</code> <code>fg</code> <code>bg</code> 로 다룬다.</li>
+<li>서비스는 <code>systemctl status/start/stop/restart/enable</code> 로 다룬다.</li>
+</ul>
+<h2 id="확인-문제">확인 문제</h2>
+<ol>
+<li><code>sudo apt install nginx</code> 가 <code>Unable to locate package</code> 로 실패했다. 먼저 해 볼 명령은?</li>
+<li>서버가 갑자기 느려졌다. 무엇이 CPU 를 많이 쓰는지 보는 명령은?</li>
+<li>PID 가 4321 인 프로세스를 끝내는 명령은? 그래도 안 끝나면?</li>
+<li>긴 작업을 실행했는데 터미널을 계속 쓰고 싶다. 이미 실행한 명령을 백그라운드로 보내려면?</li>
+<li>nginx 설정을 바꾼 뒤 반영하려면 어떤 명령을 쓰나?</li>
+</ol>
+<nav class="pager"><a href="ch05.html"><small>← 이전</small>5장 사용자와 권한</a><a class="next" href="ch07.html"><small>다음 →</small>7장 환경 변수와 셸 설정</a></nav>
+</article></div>
+<footer>리눅스 터미널 기초 · 강사 김대철 · <a href="https://github.com/sinaboro/linux-terminal-basics">GitHub</a></footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
+<script>
+document.querySelectorAll('pre code').forEach(function(el){
+  if(window.hljs && !/language-(text|plaintext)/.test(el.className)){ try{ hljs.highlightElement(el); }catch(e){} }
+  var b=document.createElement('button'); b.className='copy'; b.textContent='복사';
+  b.onclick=function(){                       // 코드 상자의 글자를 그대로 클립보드에 복사
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      b.textContent='복사됨'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); },1500);
+    });
+  };
+  el.parentNode.appendChild(b);
+});
+</script>
+</body></html>

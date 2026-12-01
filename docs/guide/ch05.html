@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5장. 사용자와 권한 - 리눅스 터미널 기초</title>
+<meta name="description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:title" content="5장. 사용자와 권한 - 리눅스 터미널 기초"><meta property="og:description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:image" content="https://sinaboro.github.io/linux-terminal-basics/images/term_nano.png"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23e95420%27/%3E%3Ctext%20x%3D%2712%27%20y%3D%2717%27%20font-size%3D%2712%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27monospace%27%20font-weight%3D%27bold%27%3E%26gt%3B_%3C/text%3E%3C/svg%3E">
+<script>
+if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}
+</script>
+<style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f2a37;--acc:#e95420;--acc2:#c34113;
+--note:#fff7e8;--noteline:#e8890c;--code:#f3f5f7;--out:#fbfbf3;--link:#0969da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6edf3;--sub:#9da7b3;--line:#30363d;--bg:#0f141a;
+--card:#161b22;--navy:#0b1017;--note:#2a2312;--noteline:#c77a12;--code:#1b222b;--out:#1d1f16;--link:#58a6ff;--acc2:#e95420}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--link)}img{max-width:100%;height:auto}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+header.top a{color:#fff;text-decoration:none}.logo{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo b{color:var(--acc)}
+header.top .sp{flex:1}header.top .btn{font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 16px 60px;max-width:1180px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.45}
+.side a.on{background:var(--acc);color:#fff;font-weight:700}.side a:hover:not(.on){background:var(--line)}
+.side .pdf{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+article{min-width:0}
+article h1{font-size:28px;line-height:1.35;margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--acc)}
+article h2{font-size:22px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc2)}
+article h3{font-size:18px;margin:28px 0 8px}
+figure{margin:18px 0;text-align:center}.heroimg img{max-width:760px;width:100%}figure img{border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
+blockquote.note p{margin:6px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+p.where{margin:18px 0 -8px;font-size:14px;color:var(--sub)}p.where b{color:#1d5fa8;margin-right:6px}
+.file,.out{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
+background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,"Malgun Gothic",monospace}
+.out{background:#6b6b4e;color:#fff;width:max-content}
+.file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
+.file+pre,.out+pre{border-top-left-radius:0;margin-top:6px}.file+pre{border-top-right-radius:0}
+.out+pre{background:var(--out)}
+pre{position:relative;background:var(--code);padding:34px 14px 12px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre{line-height:1.55}pre code{display:block;background:none;padding:0;font-size:14px;line-height:1.55}
+pre code.hljs{padding:0!important;background:none!important}
+.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);
+background:var(--card);color:var(--ink);cursor:pointer;opacity:.85}.copy:hover{opacity:1}.copy.ok{background:#2da44e;color:#fff;border-color:#2da44e}
+.pager{display:flex;gap:12px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a small{display:block;color:var(--sub)}.pager .next{text-align:right}
+select.jump{display:none;width:100%;font-size:16px;padding:8px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:860px){.doc{display:block;padding-top:16px}.side{display:none}select.jump{display:block}article h1{font-size:23px}
+header.top .hide-s{display:none}}
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:38px;margin:0 0 10px;line-height:1.25}.hero h1 b{color:var(--acc)}
+.hero p{margin:6px 0;color:#c9d4e0;max-width:780px}.hero p strong{color:#fff}.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .main{background:var(--acc);color:#fff}.cta .sub{border:1px solid #ffffff66;color:#fff}
+section{padding:36px 0 8px}section h2{font-size:24px;margin:0 0 6px}section .lead{color:var(--sub);margin:0 0 18px}
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.toc a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:var(--ink);
+background:var(--card);border:1px solid var(--line)}
+.toc a:hover{border-color:var(--acc)}
+.toc img{width:96px;height:58px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:6px;background:#fff;flex:none}
+.toc .noimg{width:96px;height:58px;border-radius:6px;background:var(--code);flex:none}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}.dl b{font-family:Consolas,monospace}.dl small{display:block;color:var(--sub)}
+footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+@media (max-width:600px){.hero h1{font-size:28px}.toc{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><b>리눅스</b> 터미널 기초</a><span class="sp"></span>
+<a class="btn hide-s" href="../guide/ch00.html">처음부터</a>
+<a class="btn" href="../index.html#chapters">목차</a>
+<a class="btn" href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a>
+<a class="btn" href="https://github.com/sinaboro/linux-terminal-basics" target="_blank">GitHub</a>
+</div></header>
+<div class="doc">
+<nav class="side"><a href="ch00.html">0장 과정 안내와 실습 준비</a><a href="ch01.html">1장 터미널과 명령의 모양</a><a href="ch02.html">2장 파일과 디렉터리</a><a href="ch03.html">3장 파일 내용 보기와 편집</a><a href="ch04.html">4장 찾기와 텍스트 처리</a><a href="ch05.html" class=on>5장 사용자와 권한</a><a href="ch06.html">6장 패키지와 프로세스</a><a href="ch07.html">7장 환경 변수와 셸 설정</a><a href="ch08.html">8장 네트워크와 원격 접속</a><a href="ch09.html">9장 셸 스크립트와 종합 실습</a><a href="appA.html">부록 A 기타 명령어</a><a href="appB.html">부록 B 명령어 한눈에 보기</a><a href="appC.html">부록 C 오류 해결</a><a href="appD.html">부록 D 용어 풀이</a><a href="appE.html">부록 E 확인 문제와 실습 풀이</a><div class="pdf"><a href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">📕 PDF 교안 (인쇄용)</a></div></nav>
+<article>
+<select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장 과정 안내와 실습 준비</option><option value="ch01.html">1장 터미널과 명령의 모양</option><option value="ch02.html">2장 파일과 디렉터리</option><option value="ch03.html">3장 파일 내용 보기와 편집</option><option value="ch04.html">4장 찾기와 텍스트 처리</option><option value="ch05.html" selected>5장 사용자와 권한</option><option value="ch06.html">6장 패키지와 프로세스</option><option value="ch07.html">7장 환경 변수와 셸 설정</option><option value="ch08.html">8장 네트워크와 원격 접속</option><option value="ch09.html">9장 셸 스크립트와 종합 실습</option><option value="appA.html">부록 A 기타 명령어</option><option value="appB.html">부록 B 명령어 한눈에 보기</option><option value="appC.html">부록 C 오류 해결</option><option value="appD.html">부록 D 용어 풀이</option><option value="appE.html">부록 E 확인 문제와 실습 풀이</option></select>
+<h1 id="5장-사용자와-권한">5장. 사용자와 권한</h1>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li>일반 사용자와 관리자(root)의 차이를 알고, <code>sudo</code> 로 관리자 권한을 잠깐 빌려 쓴다.</li>
+<li><code>ls -l</code> 의 <code>rwxr-xr-x</code> 를 읽고 누가 무엇을 할 수 있는지 말할 수 있다.</li>
+<li><code>chmod</code> 로 권한을 바꾸고(글자 방식, 숫자 방식), 스크립트에 실행 권한을 준다.</li>
+<li><code>chown</code> 으로 파일 주인을 바꾼다.</li>
+</ul>
+<h2 id="5-1-사용자와-그룹-그리고-root">5-1. 사용자와 그룹, 그리고 root</h2>
+<p>리눅스는 처음부터 <strong>여러 사람이 한 컴퓨터를 함께 쓰는</strong> 것을 생각하고 만들어졌다. 그래서 모든 파일에 <strong>주인</strong>이 있고, 누가 읽고 고칠 수 있는지 정해져 있다.</p>
+<pre><code class="language-bash">whoami               # 나의 사용자 이름
+id                   # 사용자 번호(uid), 대표 그룹(gid), 속한 그룹 모두
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ whoami
+hong
+hong@mypc:~$ id
+uid=1001(hong) gid=1001(hong) groups=1001(hong),27(sudo)
+</code></pre>
+<ul>
+<li><strong>사용자(user)</strong> - 로그인하는 사람. 나는 <code>hong</code>.</li>
+<li><strong>그룹(group)</strong> - 사용자를 묶은 것. 같은 그룹끼리 파일을 함께 쓰게 할 때 쓴다. <code>hong</code> 은 자기 이름과 같은 <code>hong</code> 그룹과 <strong><code>sudo</code> 그룹</strong>에 들어 있다.</li>
+<li><strong>root</strong> - 무엇이든 할 수 있는 <strong>관리자</strong> 계정. 시스템 파일을 고치고, 프로그램을 설치하고, 다른 사람의 파일도 지울 수 있다.</li>
+</ul>
+<h2 id="5-2-관리자-권한-빌리기---sudo">5-2. 관리자 권한 빌리기 - sudo</h2>
+<p>일반 사용자는 시스템 디렉터리(<code>/etc</code>, <code>/usr</code> 등)를 고칠 수 없다.</p>
+<pre><code class="language-bash">touch /etc/test.conf         # /etc 에 파일 만들기 → 거절된다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ touch /etc/test.conf
+touch: cannot touch '/etc/test.conf': Permission denied
+</code></pre>
+<p><strong><code>sudo</code> 명령</strong> 처럼 앞에 <code>sudo</code> 를 붙이면 그 명령 하나만 <strong>root 권한으로</strong> 실행한다. (super user do)</p>
+<pre><code class="language-bash">sudo touch /etc/test.conf    # 내 비밀번호를 묻는다 (0장에서 정한 것)
+ls -l /etc/test.conf         # 주인이 root 다
+sudo rm /etc/test.conf       # 연습한 파일은 지운다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ sudo touch /etc/test.conf
+[sudo: authenticate] Password:
+hong@mypc:~$ ls -l /etc/test.conf
+-rw-r--r-- 1 root root 0 Dec  1 10:05 /etc/test.conf
+hong@mypc:~$ sudo rm /etc/test.conf
+</code></pre>
+<ul>
+<li>비밀번호는 <strong>root 의 것이 아니라 내 것</strong>이다. <code>sudo</code> 그룹에 든 사용자만 <code>sudo</code> 를 쓸 수 있다.</li>
+<li>칠 때 <strong>화면에 아무것도 안 보인다.</strong> 그대로 치고 Enter.</li>
+<li>한 번 맞게 치면 몇 분 동안은 다시 묻지 않는다. 위에서 <code>sudo rm</code> 은 비밀번호를 묻지 않았다.</li>
+</ul>
+<blockquote class="note">
+<p><strong>sudo 는 조심해서.</strong> root 는 시스템을 망가뜨리는 명령도 막지 않는다. "권한이 없다고 나오니 sudo 를 붙여 보자" 가 습관이 되면 안 된다. <strong>왜 권한이 없는지</strong> 먼저 생각하자. 내 홈 디렉터리 안의 일에는 sudo 가 필요 없다.</p>
+</blockquote>
+<h2 id="5-3-권한-읽기---rwx">5-3. 권한 읽기 - rwx</h2>
+<p><code>ls -l</code> 의 맨 앞 열 글자가 <strong>종류와 권한</strong>이다.</p>
+<figure><a href="../images/fig_permission.png" target="_blank"><img src="../images/fig_permission.png" alt="권한 열 글자 = 종류 1 + 주인 3 + 그룹 3 + 다른 사람 3" loading="lazy"></a><figcaption>권한 열 글자 = 종류 1 + 주인 3 + 그룹 3 + 다른 사람 3</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>글자</th>
+<th>파일에서</th>
+<th>디렉터리에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code> 읽기</td>
+<td>내용을 볼 수 있다 (<code>cat</code>)</td>
+<td>안의 목록을 볼 수 있다 (<code>ls</code>)</td>
+</tr>
+<tr>
+<td><code>w</code> 쓰기</td>
+<td>내용을 고칠 수 있다</td>
+<td>안에 파일을 만들고 지울 수 있다</td>
+</tr>
+<tr>
+<td><code>x</code> 실행</td>
+<td>프로그램으로 실행할 수 있다</td>
+<td>안으로 들어갈 수 있다 (<code>cd</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>실제 파일들을 보자.</p>
+<pre><code class="language-bash">cd ~/linux-lab
+ls -l memo.txt               # 내가 만든 보통 파일
+ls -ld ~ /tmp /etc           # -d: 디렉터리 &quot;안&quot; 이 아니라 디렉터리 &quot;자신&quot; 의 정보
+ls -l /etc/shadow            # 비밀번호가 들어 있는 파일
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ cd ~/linux-lab
+hong@mypc:~/linux-lab$ ls -l memo.txt
+-rw-r--r-- 1 hong hong 176 Dec  1 10:05 memo.txt
+hong@mypc:~/linux-lab$ ls -ld ~ /tmp /etc
+drwxr-xr-x 1 root root 4096 Dec  1 10:05 /etc
+drwxr-x--- 1 hong hong 4096 Dec  1 10:05 /home/hong
+drwxrwxrwt 1 root root 4096 Dec  1 10:05 /tmp
+hong@mypc:~/linux-lab$ ls -l /etc/shadow
+-rw-r----- 1 root shadow 600 Dec  1 10:00 /etc/shadow
+</code></pre>
+<p>읽는 법을 연습해 보자.</p>
+<ul>
+<li><code>memo.txt</code> 의 <code>-rw-r--r--</code> - 파일(<code>-</code>). 주인 <code>hong</code> 은 읽고 쓸 수 있고(<code>rw-</code>), 그룹과 다른 사람은 읽기만(<code>r--</code>).</li>
+<li>내 홈 <code>/home/hong</code> 의 <code>drwxr-x---</code> - 디렉터리(<code>d</code>). 다른 사람(<code>---</code>)은 <strong>들어올 수도 없다.</strong> 그래서 다른 사용자는 내 파일을 볼 수 없다.</li>
+<li><code>/tmp</code> 의 <code>drwxrwxrwt</code> - 모두가 파일을 만들 수 있는 공용 디렉터리. 끝의 <code>t</code> 는 "남의 파일은 지울 수 없다" 는 특별한 표시다.</li>
+<li><code>/etc/shadow</code> 의 <code>-rw-r-----</code> 주인 root, 그룹 shadow - 일반 사용자 <code>hong</code> 은 <strong>아무 권한이 없다.</strong></li>
+</ul>
+<pre><code class="language-bash">cat /etc/shadow              # 그래서 볼 수 없다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ cat /etc/shadow
+cat: /etc/shadow: Permission denied
+</code></pre>
+<h2 id="5-4-권한-바꾸기---chmod-글자-방식">5-4. 권한 바꾸기 - chmod (글자 방식)</h2>
+<p><code>chmod 누구+권한 파일</code> 모양으로 권한을 더하거나(<code>+</code>) 빼거나(<code>-</code>) 정한다(<code>=</code>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>누구</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>u</code></td>
+<td>주인 (user)</td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td>그룹 (group)</td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td>다른 사람 (others)</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>모두 (all). 생략해도 모두</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>스크립트에 실행 권한 주기</strong> - 가장 자주 하는 일이다. 9장에서 본격적으로 배울 셸 스크립트를 하나 만들어 실행해 보자.</p>
+<pre><code class="language-bash">echo 'echo &quot;스크립트가 실행되었습니다&quot;' &gt; hello.sh   # 명령 한 줄짜리 스크립트 파일
+ls -l hello.sh
+./hello.sh                   # ./ 는 &quot;지금 디렉터리의&quot; 라는 뜻. 실행하려 했지만...
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ echo 'echo &quot;스크립트가 실행되었습니다&quot;' &gt; hello.sh
+hong@mypc:~/linux-lab$ ls -l hello.sh
+-rw-r--r-- 1 hong hong 45 Dec  1 10:05 hello.sh
+hong@mypc:~/linux-lab$ ./hello.sh
+-bash: ./hello.sh: Permission denied
+</code></pre>
+<p><code>x</code> 권한이 없어서 거절되었다. 실행 권한을 주자.</p>
+<pre><code class="language-bash">chmod u+x hello.sh           # 주인(u)에게 실행(x) 권한을 더한다 (+x 만 쓰면 모두에게)
+ls -l hello.sh               # 주인 자리에 x 가 생겼다
+./hello.sh
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ chmod u+x hello.sh
+hong@mypc:~/linux-lab$ ls -l hello.sh
+-rwxr--r-- 1 hong hong 45 Dec  1 10:05 hello.sh
+hong@mypc:~/linux-lab$ ./hello.sh
+스크립트가 실행되었습니다
+</code></pre>
+<blockquote class="note">
+<p>WSL 과 우분투 터미널에서는 실행할 수 있는 파일이 <strong>초록색</strong>으로 보인다.</p>
+</blockquote>
+<p>다른 예:</p>
+<pre><code class="language-bash">chmod go-r memo.txt          # 그룹과 다른 사람에게서 읽기 권한을 뺀다
+ls -l memo.txt
+chmod a=r memo.txt           # 모두 읽기만 (= 는 그 권한으로 &quot;정한다&quot;)
+ls -l memo.txt
+echo &quot;덧붙이기&quot; &gt;&gt; memo.txt   # 주인도 쓰기 권한이 없으니 실패
+chmod u+w memo.txt           # 주인에게 쓰기 권한을 돌려준다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ chmod go-r memo.txt
+hong@mypc:~/linux-lab$ ls -l memo.txt
+-rw------- 1 hong hong 176 Dec  1 10:05 memo.txt
+hong@mypc:~/linux-lab$ chmod a=r memo.txt
+hong@mypc:~/linux-lab$ ls -l memo.txt
+-r--r--r-- 1 hong hong 176 Dec  1 10:05 memo.txt
+hong@mypc:~/linux-lab$ echo &quot;덧붙이기&quot; &gt;&gt; memo.txt
+-bash: memo.txt: Permission denied
+hong@mypc:~/linux-lab$ chmod u+w memo.txt
+</code></pre>
+<h2 id="5-5-권한-바꾸기---chmod-숫자-방식">5-5. 권한 바꾸기 - chmod (숫자 방식)</h2>
+<p><code>r=4, w=2, x=1</code> 로 보고, 주인·그룹·다른 사람마다 더한 숫자 세 개로 한 번에 정한다. 설치 안내서나 배포 교안에서는 이 방식을 더 자주 본다.</p>
+<figure><a href="../images/fig_chmod_num.png" target="_blank"><img src="../images/fig_chmod_num.png" alt="rwx 를 숫자로 - 755 는 rwxr-xr-x" loading="lazy"></a><figcaption>rwx 를 숫자로 - 755 는 rwxr-xr-x</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>숫자</th>
+<th>권한</th>
+<th>자주 쓰는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>755</code></td>
+<td><code>rwxr-xr-x</code></td>
+<td>스크립트, 프로그램, 디렉터리 (모두 실행·들어가기 가능, 고치기는 주인만)</td>
+</tr>
+<tr>
+<td><code>644</code></td>
+<td><code>rw-r--r--</code></td>
+<td>보통 파일 (모두 읽기, 고치기는 주인만)</td>
+</tr>
+<tr>
+<td><code>600</code></td>
+<td><code>rw-------</code></td>
+<td><strong>비밀 파일</strong> - 비밀번호, 개인 키 (주인만 읽고 쓰기)</td>
+</tr>
+<tr>
+<td><code>700</code></td>
+<td><code>rwx------</code></td>
+<td>나만 쓰는 디렉터리 (예: <code>~/.ssh</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-bash">echo &quot;DB_PASSWORD=secret1234&quot; &gt; secret.env
+chmod 600 secret.env         # 나만 읽고 쓸 수 있게
+ls -l secret.env
+chmod 755 hello.sh
+ls -l hello.sh
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ echo &quot;DB_PASSWORD=secret1234&quot; &gt; secret.env
+hong@mypc:~/linux-lab$ chmod 600 secret.env
+hong@mypc:~/linux-lab$ ls -l secret.env
+-rw------- 1 hong hong 23 Dec  1 10:05 secret.env
+hong@mypc:~/linux-lab$ chmod 755 hello.sh
+hong@mypc:~/linux-lab$ ls -l hello.sh
+-rwxr-xr-x 1 hong hong 45 Dec  1 10:05 hello.sh
+</code></pre>
+<blockquote class="note">
+<p>8장에서 서버에 접속할 때 쓰는 <strong>개인 키 파일은 반드시 600</strong> 이어야 한다. 권한이 너무 열려 있으면 ssh 가 <code>UNPROTECTED PRIVATE KEY FILE!</code> 이라며 쓰기를 거부한다.</p>
+</blockquote>
+<h2 id="5-6-주인-바꾸기---chown">5-6. 주인 바꾸기 - chown</h2>
+<p>파일의 주인을 바꾸는 것은 <strong>root 만</strong> 할 수 있다. 연습용으로 사용자를 하나 더 만들어 보자.</p>
+<pre><code class="language-bash">sudo useradd -m -s /bin/bash kim     # 사용자 kim 만들기 (-m 홈 디렉터리도, -s 기본 셸은 bash)
+id kim
+sudo cp hello.sh /home/kim/          # kim 의 홈에 복사 (kim 홈은 남이 못 들어가므로 sudo)
+sudo ls -l /home/kim/hello.sh        # 복사한 사람이 root 라서 주인이 root
+sudo chown kim:kim /home/kim/hello.sh   # 주인:그룹 을 kim:kim 으로
+sudo ls -l /home/kim/hello.sh
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ sudo useradd -m -s /bin/bash kim
+hong@mypc:~/linux-lab$ id kim
+uid=1002(kim) gid=1002(kim) groups=1002(kim)
+hong@mypc:~/linux-lab$ sudo cp hello.sh /home/kim/
+hong@mypc:~/linux-lab$ sudo ls -l /home/kim/hello.sh
+-rwxr-xr-x 1 root root 45 Dec  1 10:05 /home/kim/hello.sh
+hong@mypc:~/linux-lab$ sudo chown kim:kim /home/kim/hello.sh
+hong@mypc:~/linux-lab$ sudo ls -l /home/kim/hello.sh
+-rwxr-xr-x 1 kim kim 45 Dec  1 10:05 /home/kim/hello.sh
+</code></pre>
+<p><code>sudo -u kim 명령</code> 은 그 명령을 <strong>kim 으로</strong> 실행한다. kim 이 내 파일을 볼 수 있는지 확인해 보자.</p>
+<pre><code class="language-bash">sudo -u kim cat /home/hong/linux-lab/memo.txt   # 내 홈(drwxr-x---)에 kim 은 못 들어온다
+sudo -u kim cat /home/kim/hello.sh              # 자기 파일은 볼 수 있다
+sudo userdel -r kim                             # 연습이 끝났으니 kim 을 지운다 (-r 홈 디렉터리까지)
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ sudo -u kim cat /home/hong/linux-lab/memo.txt
+cat: /home/hong/linux-lab/memo.txt: Permission denied
+hong@mypc:~/linux-lab$ sudo -u kim cat /home/kim/hello.sh
+echo &quot;스크립트가 실행되었습니다&quot;
+hong@mypc:~/linux-lab$ sudo userdel -r kim
+userdel: kim mail spool (/var/mail/kim) not found
+</code></pre>
+<p><code>userdel</code> 의 <code>mail spool ... not found</code> 는 kim 의 메일함이 원래 없어서 나오는 안내다. 지우기는 끝났으니 신경 쓰지 않아도 된다.</p>
+<p>memo.txt 자체는 다른 사람도 읽을 수 있는 <code>r--</code> 였지만, 그 파일로 가는 길(내 홈 디렉터리)에 <code>x</code> 가 없어서 kim 은 들어오지 못했다. <strong>파일 권한과 디렉터리 권한이 모두 맞아야</strong> 한다.</p>
+<h2 id="5-7-실습---권한-문제-풀기">5-7. 실습 - 권한 문제 풀기</h2>
+<ol>
+<li><code>~/linux-lab/private</code> 디렉터리를 만들고, <strong>나만</strong> 들어가고 볼 수 있게(<code>700</code>) 하시오.</li>
+<li><code>~/linux-lab/run.sh</code> 에 <code>echo 실행 성공</code> 한 줄을 쓰고, <code>./run.sh</code> 로 실행되게 하시오.</li>
+<li><code>ls -l</code> 의 결과가 <code>-rw-r-----</code> 인 파일을 숫자로 나타내면?</li>
+<li><code>secret.env</code> 를 다른 사람도 읽을 수 있게 실수로 <code>644</code> 로 바꿨다. 다시 나만 읽고 쓰게 고치시오.</li>
+</ol>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ mkdir private
+hong@mypc:~/linux-lab$ chmod 700 private
+hong@mypc:~/linux-lab$ ls -ld private
+drwx------ 2 hong hong 4096 Dec  1 10:06 private
+hong@mypc:~/linux-lab$ echo &quot;echo 실행 성공&quot; &gt; run.sh
+hong@mypc:~/linux-lab$ chmod +x run.sh
+hong@mypc:~/linux-lab$ ./run.sh
+실행 성공
+hong@mypc:~/linux-lab$ chmod 644 secret.env
+hong@mypc:~/linux-lab$ chmod 600 secret.env
+hong@mypc:~/linux-lab$ ls -l secret.env
+-rw------- 1 hong hong 23 Dec  1 10:05 secret.env
+</code></pre>
+<h2 id="정리">정리</h2>
+<ul>
+<li>root 는 관리자. 일반 사용자는 <code>sudo 명령</code> 으로 그 명령만 관리자 권한으로 실행한다 (비밀번호는 내 것).</li>
+<li>권한 <code>rwx</code> 는 주인·그룹·다른 사람 세 묶음. 디렉터리의 <code>x</code> 는 "들어갈 수 있다".</li>
+<li><code>chmod u+x 파일</code> (글자 방식), <code>chmod 755 파일</code> (숫자 방식, r4 w2 x1).</li>
+<li>비밀 파일은 <code>600</code>, 스크립트는 <code>755</code>. 주인 바꾸기는 <code>sudo chown 주인:그룹 파일</code>.</li>
+</ul>
+<h2 id="확인-문제">확인 문제</h2>
+<ol>
+<li><code>Permission denied</code> 가 나왔을 때 sudo 를 붙이기 전에 먼저 확인할 것은?</li>
+<li><code>-rwxr-x---</code> 에서 그룹에 속한 사람은 이 파일로 무엇을 할 수 있나?</li>
+<li><code>chmod 640 a.txt</code> 를 하면 <code>ls -l</code> 에 권한이 어떻게 보이나?</li>
+<li><code>./deploy.sh</code> 가 <code>Permission denied</code> 로 실패했다. 고치는 명령은?</li>
+<li>디렉터리 권한이 <code>drw-------</code> 이다. 주인이 <code>cd</code> 로 들어갈 수 있을까? 왜?</li>
+</ol>
+<nav class="pager"><a href="ch04.html"><small>← 이전</small>4장 찾기와 텍스트 처리</a><a class="next" href="ch06.html"><small>다음 →</small>6장 패키지와 프로세스</a></nav>
+</article></div>
+<footer>리눅스 터미널 기초 · 강사 김대철 · <a href="https://github.com/sinaboro/linux-terminal-basics">GitHub</a></footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
+<script>
+document.querySelectorAll('pre code').forEach(function(el){
+  if(window.hljs && !/language-(text|plaintext)/.test(el.className)){ try{ hljs.highlightElement(el); }catch(e){} }
+  var b=document.createElement('button'); b.className='copy'; b.textContent='복사';
+  b.onclick=function(){                       // 코드 상자의 글자를 그대로 클립보드에 복사
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      b.textContent='복사됨'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); },1500);
+    });
+  };
+  el.parentNode.appendChild(b);
+});
+</script>
+</body></html>

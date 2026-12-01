@@ -4,6 +4,8 @@
 Windows 의 **WSL(Ubuntu)** 에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다.
 Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.
 
+**웹 교안: https://sinaboro.github.io/linux-terminal-basics/** (PC·휴대폰에서 장별로 읽기, 코드 복사 단추)
+
 **교안 PDF: [docs/리눅스_터미널_기초_학습교안.pdf](docs/리눅스_터미널_기초_학습교안.pdf)**
 
 | 장 | 내용 | 시간 |

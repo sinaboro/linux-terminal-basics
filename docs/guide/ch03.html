@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3장. 파일 내용 보기와 편집 - 리눅스 터미널 기초</title>
+<meta name="description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:title" content="3장. 파일 내용 보기와 편집 - 리눅스 터미널 기초"><meta property="og:description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:image" content="https://sinaboro.github.io/linux-terminal-basics/images/term_nano.png"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23e95420%27/%3E%3Ctext%20x%3D%2712%27%20y%3D%2717%27%20font-size%3D%2712%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27monospace%27%20font-weight%3D%27bold%27%3E%26gt%3B_%3C/text%3E%3C/svg%3E">
+<script>
+if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}
+</script>
+<style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f2a37;--acc:#e95420;--acc2:#c34113;
+--note:#fff7e8;--noteline:#e8890c;--code:#f3f5f7;--out:#fbfbf3;--link:#0969da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6edf3;--sub:#9da7b3;--line:#30363d;--bg:#0f141a;
+--card:#161b22;--navy:#0b1017;--note:#2a2312;--noteline:#c77a12;--code:#1b222b;--out:#1d1f16;--link:#58a6ff;--acc2:#e95420}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--link)}img{max-width:100%;height:auto}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+header.top a{color:#fff;text-decoration:none}.logo{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo b{color:var(--acc)}
+header.top .sp{flex:1}header.top .btn{font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 16px 60px;max-width:1180px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.45}
+.side a.on{background:var(--acc);color:#fff;font-weight:700}.side a:hover:not(.on){background:var(--line)}
+.side .pdf{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+article{min-width:0}
+article h1{font-size:28px;line-height:1.35;margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--acc)}
+article h2{font-size:22px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc2)}
+article h3{font-size:18px;margin:28px 0 8px}
+figure{margin:18px 0;text-align:center}.heroimg img{max-width:760px;width:100%}figure img{border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
+blockquote.note p{margin:6px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+p.where{margin:18px 0 -8px;font-size:14px;color:var(--sub)}p.where b{color:#1d5fa8;margin-right:6px}
+.file,.out{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
+background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,"Malgun Gothic",monospace}
+.out{background:#6b6b4e;color:#fff;width:max-content}
+.file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
+.file+pre,.out+pre{border-top-left-radius:0;margin-top:6px}.file+pre{border-top-right-radius:0}
+.out+pre{background:var(--out)}
+pre{position:relative;background:var(--code);padding:34px 14px 12px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre{line-height:1.55}pre code{display:block;background:none;padding:0;font-size:14px;line-height:1.55}
+pre code.hljs{padding:0!important;background:none!important}
+.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);
+background:var(--card);color:var(--ink);cursor:pointer;opacity:.85}.copy:hover{opacity:1}.copy.ok{background:#2da44e;color:#fff;border-color:#2da44e}
+.pager{display:flex;gap:12px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a small{display:block;color:var(--sub)}.pager .next{text-align:right}
+select.jump{display:none;width:100%;font-size:16px;padding:8px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:860px){.doc{display:block;padding-top:16px}.side{display:none}select.jump{display:block}article h1{font-size:23px}
+header.top .hide-s{display:none}}
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:38px;margin:0 0 10px;line-height:1.25}.hero h1 b{color:var(--acc)}
+.hero p{margin:6px 0;color:#c9d4e0;max-width:780px}.hero p strong{color:#fff}.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .main{background:var(--acc);color:#fff}.cta .sub{border:1px solid #ffffff66;color:#fff}
+section{padding:36px 0 8px}section h2{font-size:24px;margin:0 0 6px}section .lead{color:var(--sub);margin:0 0 18px}
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.toc a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:var(--ink);
+background:var(--card);border:1px solid var(--line)}
+.toc a:hover{border-color:var(--acc)}
+.toc img{width:96px;height:58px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:6px;background:#fff;flex:none}
+.toc .noimg{width:96px;height:58px;border-radius:6px;background:var(--code);flex:none}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}.dl b{font-family:Consolas,monospace}.dl small{display:block;color:var(--sub)}
+footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+@media (max-width:600px){.hero h1{font-size:28px}.toc{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><b>리눅스</b> 터미널 기초</a><span class="sp"></span>
+<a class="btn hide-s" href="../guide/ch00.html">처음부터</a>
+<a class="btn" href="../index.html#chapters">목차</a>
+<a class="btn" href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a>
+<a class="btn" href="https://github.com/sinaboro/linux-terminal-basics" target="_blank">GitHub</a>
+</div></header>
+<div class="doc">
+<nav class="side"><a href="ch00.html">0장 과정 안내와 실습 준비</a><a href="ch01.html">1장 터미널과 명령의 모양</a><a href="ch02.html">2장 파일과 디렉터리</a><a href="ch03.html" class=on>3장 파일 내용 보기와 편집</a><a href="ch04.html">4장 찾기와 텍스트 처리</a><a href="ch05.html">5장 사용자와 권한</a><a href="ch06.html">6장 패키지와 프로세스</a><a href="ch07.html">7장 환경 변수와 셸 설정</a><a href="ch08.html">8장 네트워크와 원격 접속</a><a href="ch09.html">9장 셸 스크립트와 종합 실습</a><a href="appA.html">부록 A 기타 명령어</a><a href="appB.html">부록 B 명령어 한눈에 보기</a><a href="appC.html">부록 C 오류 해결</a><a href="appD.html">부록 D 용어 풀이</a><a href="appE.html">부록 E 확인 문제와 실습 풀이</a><div class="pdf"><a href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">📕 PDF 교안 (인쇄용)</a></div></nav>
+<article>
+<select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장 과정 안내와 실습 준비</option><option value="ch01.html">1장 터미널과 명령의 모양</option><option value="ch02.html">2장 파일과 디렉터리</option><option value="ch03.html" selected>3장 파일 내용 보기와 편집</option><option value="ch04.html">4장 찾기와 텍스트 처리</option><option value="ch05.html">5장 사용자와 권한</option><option value="ch06.html">6장 패키지와 프로세스</option><option value="ch07.html">7장 환경 변수와 셸 설정</option><option value="ch08.html">8장 네트워크와 원격 접속</option><option value="ch09.html">9장 셸 스크립트와 종합 실습</option><option value="appA.html">부록 A 기타 명령어</option><option value="appB.html">부록 B 명령어 한눈에 보기</option><option value="appC.html">부록 C 오류 해결</option><option value="appD.html">부록 D 용어 풀이</option><option value="appE.html">부록 E 확인 문제와 실습 풀이</option></select>
+<h1 id="3장-파일-내용-보기와-편집">3장. 파일 내용 보기와 편집</h1>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li>파일의 길이에 맞는 명령(<code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code>)으로 내용을 본다.</li>
+<li><code>tail -f</code> 로 계속 늘어나는 로그를 지켜본다.</li>
+<li><code>echo</code> 와 <code>&gt;</code>, <code>&gt;&gt;</code> 로 파일에 글을 쓴다.</li>
+<li>터미널 편집기 <strong>nano</strong> 로 파일을 고치고, <strong>vim</strong> 에서 저장하고 빠져나올 수 있다.</li>
+</ul>
+<h2 id="3-1-짧은-파일-통째로-보기---cat">3-1. 짧은 파일 통째로 보기 - cat</h2>
+<pre><code class="language-bash">cd ~/linux-lab
+cat memo.txt          # cat: 파일 내용을 화면에 그대로 쏟아 놓는다
+cat -n memo.txt       # -n (number): 줄 번호를 붙여서
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ cd ~/linux-lab
+hong@mypc:~/linux-lab$ cat memo.txt
+오늘 할 일
+1. 리눅스 터미널 열기
+2. pwd, ls, cd 연습하기
+3. 실습 폴더 정리하기
+4. 로그 파일에서 ERROR 찾기
+5. 셸 스크립트 하나 만들기
+hong@mypc:~/linux-lab$ cat -n memo.txt
+     1  오늘 할 일
+     2  1. 리눅스 터미널 열기
+     3  2. pwd, ls, cd 연습하기
+     4  3. 실습 폴더 정리하기
+     5  4. 로그 파일에서 ERROR 찾기
+     6  5. 셸 스크립트 하나 만들기
+</code></pre>
+<p><code>cat</code> 은 수십 줄 이하의 짧은 파일에 알맞다. 긴 파일을 <code>cat</code> 하면 화면이 순식간에 지나가 버린다. 이럴 때 <code>less</code> 를 쓴다.</p>
+<blockquote class="note">
+<p><code>cat</code> 에 파일을 여러 개 주면 차례로 이어 붙여 보여 준다 (<code>cat a.txt b.txt</code>). 이름 cat 도 이어 붙이기(con<strong>cat</strong>enate)에서 왔다.</p>
+</blockquote>
+<h2 id="3-2-긴-파일을-한-쪽씩---less">3-2. 긴 파일을 한 쪽씩 - less</h2>
+<pre><code class="language-bash">less logs/access.log  # 한 화면씩 보여 주고 키 입력을 기다린다
+</code></pre>
+<figure><a href="../images/term_less.png" target="_blank"><img src="../images/term_less.png" alt="less 로 연 화면 - 맨 아래 줄에 파일 이름이 보인다. q 를 누르면 나온다" loading="lazy"></a><figcaption>less 로 연 화면 - 맨 아래 줄에 파일 이름이 보인다. q 를 누르면 나온다</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>키</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space</code> / <code>b</code></td>
+<td>한 쪽 아래 / 위</td>
+</tr>
+<tr>
+<td><code>↓</code> <code>↑</code> (또는 <code>j</code> <code>k</code>)</td>
+<td>한 줄 아래 / 위</td>
+</tr>
+<tr>
+<td><code>g</code> / <code>G</code></td>
+<td>맨 처음 / 맨 끝</td>
+</tr>
+<tr>
+<td><code>/낱말</code> Enter</td>
+<td>낱말 찾기 (찾은 곳이 밝게 표시된다). <code>n</code> 다음, <code>N</code> 이전</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>빠져나오기</td>
+</tr>
+</tbody>
+</table></div>
+<p>1장의 <code>man</code> 과 키가 같다. <code>less</code> 는 파일을 고치지 않고 <strong>보기만</strong> 하므로 아무 키나 눌러 봐도 안전하다.</p>
+<h2 id="3-3-앞부분과-뒷부분만---head-tail">3-3. 앞부분과 뒷부분만 - head, tail</h2>
+<pre><code class="language-bash">head -n 3 logs/app.log     # 앞에서 3줄 (-n 을 빼면 10줄)
+tail -n 3 logs/app.log     # 뒤에서 3줄
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ head -n 3 logs/app.log
+2026-12-01 10:00:34 [INFO ] 사용자 로그인 성공
+2026-12-01 10:01:37 [WARN ] 응답이 느림 (1200ms)
+2026-12-01 10:02:18 [ERROR] DB 연결 실패
+hong@mypc:~/linux-lab$ tail -n 3 logs/app.log
+2026-12-01 10:27:10 [INFO ] 사용자 로그인 성공
+2026-12-01 10:28:17 [WARN ] 로그인 3회 실패
+2026-12-01 10:29:26 [ERROR] DB 연결 실패
+</code></pre>
+<p>로그 파일은 새 기록이 <strong>아래쪽에 붙는다.</strong> 그래서 "가장 최근에 무슨 일이 있었나?" 를 볼 때는 <code>tail</code> 을 쓴다. CSV 파일의 머리 줄(열 이름)만 볼 때는 <code>head -n 1</code> 이 편하다.</p>
+<h3 id="늘어나는-로그-지켜보기---tail--f">늘어나는 로그 지켜보기 - tail -f</h3>
+<p><code>tail -f</code> (follow) 는 마지막 줄을 보여 준 뒤 <strong>끝나지 않고 기다린다.</strong> 파일에 새 줄이 붙으면 바로 화면에 보여 준다. 서버가 돌아가는 동안 무슨 일이 생기는지 지켜볼 때 쓴다.</p>
+<p><strong>터미널을 두 개</strong> 열어서 해 보자. (Windows 터미널에서 <code>Ctrl+Shift+T</code> 로 새 탭, 또는 탭 옆 ∨ → Ubuntu)</p>
+<pre><code class="language-bash"># 터미널 1: 지켜보기
+cd ~/linux-lab
+tail -f logs/app.log
+</code></pre>
+<pre><code class="language-bash"># 터미널 2: 로그에 한 줄 덧붙이기 (&gt;&gt; 는 3-4 에서 배운다)
+cd ~/linux-lab
+echo &quot;2026-12-01 10:30:00 [ERROR] 테스트 오류&quot; &gt;&gt; logs/app.log
+</code></pre>
+<p>터미널 1 에 새 줄이 저절로 나타난다. 다 봤으면 터미널 1 에서 <strong><code>Ctrl+C</code></strong> 로 멈춘다.</p>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ tail -f logs/app.log
+2026-12-01 10:20:25 [ERROR] DB 연결 실패
+2026-12-01 10:21:41 [INFO ] 사용자 로그인 성공
+2026-12-01 10:22:41 [INFO ] 캐시 갱신
+2026-12-01 10:23:28 [INFO ] 사용자 로그인 성공
+2026-12-01 10:24:45 [WARN ] 디스크 사용량 80%
+2026-12-01 10:25:08 [INFO ] 캐시 갱신
+2026-12-01 10:26:50 [INFO ] 캐시 갱신
+2026-12-01 10:27:10 [INFO ] 사용자 로그인 성공
+2026-12-01 10:28:17 [WARN ] 로그인 3회 실패
+2026-12-01 10:29:26 [ERROR] DB 연결 실패
+2026-12-01 10:30:00 [ERROR] 테스트 오류
+^C
+</code></pre>
+<h2 id="3-4-파일에-글-쓰기---echo-와">3-4. 파일에 글 쓰기 - echo 와 &gt; , &gt;&gt;</h2>
+<p>명령의 결과는 보통 화면에 나온다. <strong><code>&gt;</code></strong> 를 쓰면 화면 대신 <strong>파일로</strong> 보낸다. 이것을 <strong>리디렉션(redirection)</strong> 이라 한다. 4장에서 더 자세히 본다.</p>
+<pre><code class="language-bash">echo &quot;첫째 줄&quot; &gt; note.txt     # &gt; : 파일을 새로 만들어 쓴다 (이미 있으면 내용을 지우고 새로 쓴다)
+echo &quot;둘째 줄&quot; &gt;&gt; note.txt    # &gt;&gt; : 파일 끝에 덧붙인다
+cat note.txt
+echo &quot;덮어쓰기&quot; &gt; note.txt     # 다시 &gt; 를 쓰면?
+cat note.txt
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ echo &quot;첫째 줄&quot; &gt; note.txt
+hong@mypc:~/linux-lab$ echo &quot;둘째 줄&quot; &gt;&gt; note.txt
+hong@mypc:~/linux-lab$ cat note.txt
+첫째 줄
+둘째 줄
+hong@mypc:~/linux-lab$ echo &quot;덮어쓰기&quot; &gt; note.txt
+hong@mypc:~/linux-lab$ cat note.txt
+덮어쓰기
+</code></pre>
+<blockquote class="note">
+<p><strong>&gt; 와 &gt;&gt; 를 헷갈리지 말자.</strong> <code>&gt;</code> 는 기존 내용을 <strong>말없이 지운다.</strong> 중요한 파일에 덧붙이려다 <code>&gt;</code> 를 치면 내용이 사라진다.</p>
+</blockquote>
+<h2 id="3-5-터미널-편집기-nano">3-5. 터미널 편집기 nano</h2>
+<p>서버에는 VS Code 같은 창 편집기가 없다. 설정 파일 하나 고치려면 <strong>터미널 안에서</strong> 편집해야 한다. 가장 쉬운 편집기가 <strong>nano</strong> 다.</p>
+<pre><code class="language-bash">nano hello.txt               # 파일이 없으면 새로 만들고, 있으면 연다
+</code></pre>
+<figure><a href="../images/term_nano.png" target="_blank"><img src="../images/term_nano.png" alt="nano 화면 - 위는 파일 이름, 가운데는 내용, 아래 두 줄은 단축키 안내" loading="lazy"></a><figcaption>nano 화면 - 위는 파일 이름, 가운데는 내용, 아래 두 줄은 단축키 안내</figcaption></figure>
+<p>화면 맨 아래 안내의 <code>^</code> 는 <strong>Ctrl</strong> 키, <code>M-</code> 는 <strong>Alt</strong> 키다. <code>^X Exit</code> 는 <code>Ctrl+X</code> 로 나간다는 뜻이다.</p>
+<p><strong>따라 하기</strong></p>
+<ol>
+<li><code>nano hello.txt</code> 로 연다.</li>
+<li>
+<p>글을 친다. 방향키로 커서를 옮기고, Backspace 로 지운다. (마우스는 거의 안 된다)</p>
+<p><code>text
+안녕하세요
+nano 로 처음 쓴 파일입니다</code></p>
+</li>
+<li>
+<p><strong><code>Ctrl+O</code></strong> (Write Out, 저장) → 아래에 <code>File Name to Write: hello.txt</code> 가 나오면 <strong>Enter</strong>.</p>
+</li>
+<li><strong><code>Ctrl+X</code></strong> (Exit) 로 나간다.</li>
+<li><code>cat hello.txt</code> 로 확인한다.</li>
+</ol>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ nano hello.txt
+hong@mypc:~/linux-lab$ cat hello.txt
+안녕하세요
+nano 로 처음 쓴 파일입니다
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>키</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+O</code> 그리고 Enter</td>
+<td>저장</td>
+</tr>
+<tr>
+<td><code>Ctrl+X</code></td>
+<td>나가기. 저장 안 한 것이 있으면 <code>Save modified buffer?</code> 라고 묻는다 → <code>Y</code> 저장, <code>N</code> 버리기</td>
+</tr>
+<tr>
+<td><code>Ctrl+W</code></td>
+<td>낱말 찾기</td>
+</tr>
+<tr>
+<td><code>Ctrl+K</code> / <code>Ctrl+U</code></td>
+<td>지금 줄 잘라내기 / 붙여넣기</td>
+</tr>
+<tr>
+<td><code>Alt+U</code></td>
+<td>되돌리기</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-6-vim-에서-살아남기">3-6. vim 에서 살아남기</h2>
+<p>많은 서버에 nano 대신 <strong>vim</strong> (또는 vi) 만 있는 경우가 있다. Git 이 커밋 메시지를 쓰라고 vim 을 여는 일도 많다. vim 은 강력하지만 처음 쓰면 <strong>글자도 안 써지고 빠져나오지도 못하는</strong> 편집기로 유명하다. 이번 과정에서는 <strong>살아남는 법</strong> 만 익힌다.</p>
+<p>vim 에는 <strong>모드</strong>가 있다.</p>
+<figure><a href="../images/fig_vim_modes.png" target="_blank"><img src="../images/fig_vim_modes.png" alt="vim 의 두 모드 - i 로 입력 모드, Esc 로 명령 모드" loading="lazy"></a><figcaption>vim 의 두 모드 - i 로 입력 모드, Esc 로 명령 모드</figcaption></figure>
+<ul>
+<li>처음 열면 <strong>명령 모드</strong>다. 이때 치는 글자는 글이 아니라 명령으로 쓰인다.</li>
+<li><strong><code>i</code></strong> 를 누르면 <strong>입력 모드</strong>(아래에 <code>-- INSERT --</code>)가 되어 글을 쓸 수 있다.</li>
+<li><strong><code>Esc</code></strong> 를 누르면 다시 명령 모드로 돌아온다.</li>
+<li>명령 모드에서 <strong><code>:wq</code></strong> Enter = 저장하고 나가기, <strong><code>:q!</code></strong> Enter = 저장하지 않고 나가기.</li>
+</ul>
+<pre><code class="language-bash">vim vimtest.txt
+</code></pre>
+<figure><a href="../images/term_vim.png" target="_blank"><img src="../images/term_vim.png" alt="vim 입력 모드 - 맨 아래에 -- INSERT -- 가 보인다" loading="lazy"></a><figcaption>vim 입력 모드 - 맨 아래에 -- INSERT -- 가 보인다</figcaption></figure>
+<p><strong>따라 하기:</strong> <code>i</code> → <code>hello vim</code> 입력 → <code>Esc</code> → <code>:wq</code> Enter → <code>cat vimtest.txt</code></p>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ vim vimtest.txt
+hong@mypc:~/linux-lab$ cat vimtest.txt
+hello vim
+</code></pre>
+<blockquote class="note">
+<p><strong>vim 에 갇혔다면</strong> <code>Esc</code> 를 두세 번 누르고 <code>:q!</code> Enter. 이것만 기억하면 언제든 빠져나올 수 있다.</p>
+</blockquote>
+<h2 id="3-7-vs-code-로-리눅스-파일-열기-wsl">3-7. VS Code 로 리눅스 파일 열기 (WSL)</h2>
+<p>내 PC 의 WSL 에서는 VS Code 를 함께 쓸 수 있다. VS Code 에 <strong>WSL 확장</strong>을 설치한 뒤, 리눅스 터미널에서 다음을 친다.</p>
+<pre><code class="language-bash">cd ~/linux-lab
+code .               # 지금 디렉터리를 VS Code 로 연다 (처음 한 번은 VS Code Server 를 설치하느라 조금 걸린다)
+</code></pre>
+<p>VS Code 왼쪽 아래에 <strong>WSL: Ubuntu</strong> 가 보이면 리눅스 쪽 파일을 직접 고치는 것이다. 긴 스크립트(9장)는 VS Code 로 쓰면 편하다. 하지만 <strong>서버에서는 nano 나 vim 밖에 없다</strong>는 것을 잊지 말자.</p>
+<h2 id="3-8-파일-종류-확인---file">3-8. 파일 종류 확인 - file</h2>
+<p>리눅스는 파일 이름의 확장자(<code>.txt</code>)로 종류를 정하지 않는다. <code>file</code> 명령은 <strong>내용을 보고</strong> 종류를 알려 준다.</p>
+<pre><code class="language-bash">file memo.txt docs/images/logo.png /usr/bin/ls
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~/linux-lab$ file memo.txt docs/images/logo.png /usr/bin/ls
+memo.txt:             Unicode text, UTF-8 text
+docs/images/logo.png: empty
+/usr/bin/ls:          symbolic link to ../lib/cargo/bin/coreutils/ls
+</code></pre>
+<ul>
+<li><code>logo.png</code> 는 이름만 그림이고 실제로는 빈 파일이다. 그래서 <code>empty</code> 라고 나온다.</li>
+<li><code>/usr/bin/ls</code> 는 <code>symbolic link</code>, 곧 진짜 프로그램 파일을 가리키는 <strong>바로가기</strong>다 (부록 A-2). 우분투 26.04 의 <code>ls</code>, <code>cp</code> 같은 기본 명령은 Rust 로 새로 만든 프로그램(uutils)을 가리킨다. 쓰는 법은 예전과 같다.</li>
+</ul>
+<blockquote class="note">
+<p>프로그램 파일을 <code>cat</code> 하면 알아볼 수 없는 글자가 쏟아진다. 터미널이 이상해지면 <code>reset</code> 을 치고 Enter.</p>
+</blockquote>
+<h2 id="정리">정리</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>명령</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>짧은 파일 전체</td>
+<td><code>cat 파일</code>, 줄 번호 <code>cat -n</code></td>
+</tr>
+<tr>
+<td>긴 파일 천천히</td>
+<td><code>less 파일</code> (q 로 나가기)</td>
+</tr>
+<tr>
+<td>앞/뒤 몇 줄</td>
+<td><code>head -n 5 파일</code>, <code>tail -n 5 파일</code></td>
+</tr>
+<tr>
+<td>늘어나는 로그 지켜보기</td>
+<td><code>tail -f 파일</code> (Ctrl+C 로 멈춤)</td>
+</tr>
+<tr>
+<td>파일에 쓰기 / 덧붙이기</td>
+<td><code>echo 글 &gt; 파일</code> / <code>echo 글 &gt;&gt; 파일</code></td>
+</tr>
+<tr>
+<td>터미널에서 편집</td>
+<td><code>nano 파일</code> (Ctrl+O 저장, Ctrl+X 나가기)</td>
+</tr>
+<tr>
+<td>vim 빠져나오기</td>
+<td><code>Esc</code> → <code>:wq</code> (저장) 또는 <code>:q!</code> (버리기)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="확인-문제">확인 문제</h2>
+<ol>
+<li>3000줄짜리 로그 파일의 <strong>마지막 20줄</strong>만 보는 명령은?</li>
+<li><code>echo hi &gt; a.txt</code> 를 두 번 실행하면 <code>a.txt</code> 에는 몇 줄이 있을까? <code>&gt;&gt;</code> 로 두 번 하면?</li>
+<li>nano 에서 저장하고 나가는 키를 차례대로 쓰시오.</li>
+<li>vim 에서 실수로 내용을 망쳤다. 저장하지 않고 나가려면?</li>
+<li>서버가 돌아가는 동안 <code>/var/log/app.log</code> 에 새로 찍히는 줄을 실시간으로 보려면?</li>
+</ol>
+<nav class="pager"><a href="ch02.html"><small>← 이전</small>2장 파일과 디렉터리</a><a class="next" href="ch04.html"><small>다음 →</small>4장 찾기와 텍스트 처리</a></nav>
+</article></div>
+<footer>리눅스 터미널 기초 · 강사 김대철 · <a href="https://github.com/sinaboro/linux-terminal-basics">GitHub</a></footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
+<script>
+document.querySelectorAll('pre code').forEach(function(el){
+  if(window.hljs && !/language-(text|plaintext)/.test(el.className)){ try{ hljs.highlightElement(el); }catch(e){} }
+  var b=document.createElement('button'); b.className='copy'; b.textContent='복사';
+  b.onclick=function(){                       // 코드 상자의 글자를 그대로 클립보드에 복사
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      b.textContent='복사됨'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); },1500);
+    });
+  };
+  el.parentNode.appendChild(b);
+});
+</script>
+</body></html>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1장. 터미널과 명령의 모양 - 리눅스 터미널 기초</title>
+<meta name="description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:title" content="1장. 터미널과 명령의 모양 - 리눅스 터미널 기초"><meta property="og:description" content="리눅스를  처음 쓰는 학생 이 터미널에서 혼자 일할 수 있게 되는  입문 과정(32시간, 4일)  교안과 실습 파일입니다. Windows 의  WSL(Ubuntu)  에서 실습하고, 같은 명령으로 클라우드 서버(EC2)·Docker 컨테이너를 다룰 수 있게 됩니다. Docker, 배포(EC2·GitHub Actions) 교안을 듣기 전에 먼저 들으면 좋습니다.">
+<meta property="og:image" content="https://sinaboro.github.io/linux-terminal-basics/images/term_nano.png"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23e95420%27/%3E%3Ctext%20x%3D%2712%27%20y%3D%2717%27%20font-size%3D%2712%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27monospace%27%20font-weight%3D%27bold%27%3E%26gt%3B_%3C/text%3E%3C/svg%3E">
+<script>
+if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}
+</script>
+<style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--navy:#1f2a37;--acc:#e95420;--acc2:#c34113;
+--note:#fff7e8;--noteline:#e8890c;--code:#f3f5f7;--out:#fbfbf3;--link:#0969da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6edf3;--sub:#9da7b3;--line:#30363d;--bg:#0f141a;
+--card:#161b22;--navy:#0b1017;--note:#2a2312;--noteline:#c77a12;--code:#1b222b;--out:#1d1f16;--link:#58a6ff;--acc2:#e95420}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:var(--link)}img{max-width:100%;height:auto}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+header.top a{color:#fff;text-decoration:none}.logo{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logo b{color:var(--acc)}
+header.top .sp{flex:1}header.top .btn{font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.doc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 16px 60px;max-width:1180px;margin:0 auto}
+.side{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.45}
+.side a.on{background:var(--acc);color:#fff;font-weight:700}.side a:hover:not(.on){background:var(--line)}
+.side .pdf{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+article{min-width:0}
+article h1{font-size:28px;line-height:1.35;margin:0 0 20px;padding-bottom:12px;border-bottom:4px solid var(--acc)}
+article h2{font-size:22px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--acc2)}
+article h3{font-size:18px;margin:28px 0 8px}
+figure{margin:18px 0;text-align:center}.heroimg img{max-width:760px;width:100%}figure img{border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
+blockquote.note p{margin:6px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+p.where{margin:18px 0 -8px;font-size:14px;color:var(--sub)}p.where b{color:#1d5fa8;margin-right:6px}
+.file,.out{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
+background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,"Malgun Gothic",monospace}
+.out{background:#6b6b4e;color:#fff;width:max-content}
+.file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
+.file+pre,.out+pre{border-top-left-radius:0;margin-top:6px}.file+pre{border-top-right-radius:0}
+.out+pre{background:var(--out)}
+pre{position:relative;background:var(--code);padding:34px 14px 12px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre{line-height:1.55}pre code{display:block;background:none;padding:0;font-size:14px;line-height:1.55}
+pre code.hljs{padding:0!important;background:none!important}
+.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);
+background:var(--card);color:var(--ink);cursor:pointer;opacity:.85}.copy:hover{opacity:1}.copy.ok{background:#2da44e;color:#fff;border-color:#2da44e}
+.pager{display:flex;gap:12px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.pager a small{display:block;color:var(--sub)}.pager .next{text-align:right}
+select.jump{display:none;width:100%;font-size:16px;padding:8px;margin-bottom:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media (max-width:860px){.doc{display:block;padding-top:16px}.side{display:none}select.jump{display:block}article h1{font-size:23px}
+header.top .hide-s{display:none}}
+.hero{background:var(--navy);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:38px;margin:0 0 10px;line-height:1.25}.hero h1 b{color:var(--acc)}
+.hero p{margin:6px 0;color:#c9d4e0;max-width:780px}.hero p strong{color:#fff}.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+.cta .main{background:var(--acc);color:#fff}.cta .sub{border:1px solid #ffffff66;color:#fff}
+section{padding:36px 0 8px}section h2{font-size:24px;margin:0 0 6px}section .lead{color:var(--sub);margin:0 0 18px}
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.toc a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:var(--ink);
+background:var(--card);border:1px solid var(--line)}
+.toc a:hover{border-color:var(--acc)}
+.toc img{width:96px;height:58px;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:6px;background:#fff;flex:none}
+.toc .noimg{width:96px;height:58px;border-radius:6px;background:var(--code);flex:none}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}.dl b{font-family:Consolas,monospace}.dl small{display:block;color:var(--sub)}
+footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+@media (max-width:600px){.hero h1{font-size:28px}.toc{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><b>리눅스</b> 터미널 기초</a><span class="sp"></span>
+<a class="btn hide-s" href="../guide/ch00.html">처음부터</a>
+<a class="btn" href="../index.html#chapters">목차</a>
+<a class="btn" href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">PDF</a>
+<a class="btn" href="https://github.com/sinaboro/linux-terminal-basics" target="_blank">GitHub</a>
+</div></header>
+<div class="doc">
+<nav class="side"><a href="ch00.html">0장 과정 안내와 실습 준비</a><a href="ch01.html" class=on>1장 터미널과 명령의 모양</a><a href="ch02.html">2장 파일과 디렉터리</a><a href="ch03.html">3장 파일 내용 보기와 편집</a><a href="ch04.html">4장 찾기와 텍스트 처리</a><a href="ch05.html">5장 사용자와 권한</a><a href="ch06.html">6장 패키지와 프로세스</a><a href="ch07.html">7장 환경 변수와 셸 설정</a><a href="ch08.html">8장 네트워크와 원격 접속</a><a href="ch09.html">9장 셸 스크립트와 종합 실습</a><a href="appA.html">부록 A 기타 명령어</a><a href="appB.html">부록 B 명령어 한눈에 보기</a><a href="appC.html">부록 C 오류 해결</a><a href="appD.html">부록 D 용어 풀이</a><a href="appE.html">부록 E 확인 문제와 실습 풀이</a><div class="pdf"><a href="../%EB%A6%AC%EB%88%85%EC%8A%A4_%ED%84%B0%EB%AF%B8%EB%84%90_%EA%B8%B0%EC%B4%88_%ED%95%99%EC%8A%B5%EA%B5%90%EC%95%88.pdf" target="_blank">📕 PDF 교안 (인쇄용)</a></div></nav>
+<article>
+<select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장 과정 안내와 실습 준비</option><option value="ch01.html" selected>1장 터미널과 명령의 모양</option><option value="ch02.html">2장 파일과 디렉터리</option><option value="ch03.html">3장 파일 내용 보기와 편집</option><option value="ch04.html">4장 찾기와 텍스트 처리</option><option value="ch05.html">5장 사용자와 권한</option><option value="ch06.html">6장 패키지와 프로세스</option><option value="ch07.html">7장 환경 변수와 셸 설정</option><option value="ch08.html">8장 네트워크와 원격 접속</option><option value="ch09.html">9장 셸 스크립트와 종합 실습</option><option value="appA.html">부록 A 기타 명령어</option><option value="appB.html">부록 B 명령어 한눈에 보기</option><option value="appC.html">부록 C 오류 해결</option><option value="appD.html">부록 D 용어 풀이</option><option value="appE.html">부록 E 확인 문제와 실습 풀이</option></select>
+<h1 id="1장-터미널과-명령의-모양">1장. 터미널과 명령의 모양</h1>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li>프롬프트가 알려 주는 세 가지(누가, 어느 컴퓨터, 어느 폴더)를 읽을 수 있다.</li>
+<li>명령 · 옵션 · 인자로 이루어진 명령의 모양을 안다.</li>
+<li><code>--help</code> 와 <code>man</code> 으로 모르는 명령을 스스로 찾아본다.</li>
+<li>Tab 자동 완성, 화살표, <code>Ctrl+C</code> 같은 단축키로 빠르게 일한다.</li>
+</ul>
+<h2 id="1-1-터미널과-셸">1-1. 터미널과 셸</h2>
+<p><strong>터미널</strong> 은 글자를 치고 글자로 결과를 받는 창이다. 그 창 뒤에서 내가 친 글자를 읽고 명령을 실행해 주는 프로그램을 <strong>셸(shell)</strong> 이라 한다. 우분투의 기본 셸은 <strong>bash</strong> 다.</p>
+<figure><a href="../images/fig_shell.png" target="_blank"><img src="../images/fig_shell.png" alt="터미널은 창, 셸은 명령을 알아듣고 실행하는 프로그램" loading="lazy"></a><figcaption>터미널은 창, 셸은 명령을 알아듣고 실행하는 프로그램</figcaption></figure>
+<p>마우스로 폴더를 열고 파일을 끌어 옮기던 일을, 이제 셸에게 <strong>글로 시킨다.</strong> 처음에는 느리지만 익숙해지면 훨씬 빠르고, 같은 일을 수백 번 되풀이하게 만들 수도 있다(9장 스크립트). 무엇보다 <strong>화면이 없는 서버</strong>에서는 이 방법밖에 없다.</p>
+<h2 id="1-2-프롬프트-읽기">1-2. 프롬프트 읽기</h2>
+<p>Ubuntu 터미널을 열면 다음 줄이 보인다.</p>
+<pre><code class="language-text">hong@mypc:~$
+</code></pre>
+<figure><a href="../images/fig_prompt.png" target="_blank"><img src="../images/fig_prompt.png" alt="프롬프트의 각 부분" loading="lazy"></a><figcaption>프롬프트의 각 부분</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>부분</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hong</code></td>
+<td>지금 로그인한 <strong>사용자 이름</strong></td>
+</tr>
+<tr>
+<td><code>@mypc</code></td>
+<td>지금 쓰는 <strong>컴퓨터 이름</strong> (서버에 접속하면 서버 이름으로 바뀐다)</td>
+</tr>
+<tr>
+<td><code>:~</code></td>
+<td>지금 있는 <strong>폴더</strong>. <code>~</code> 는 내 홈 폴더(<code>/home/hong</code>)를 줄인 글자</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>명령을 기다린다는 표시. 일반 사용자는 <code>$</code>, 관리자(root)는 <code>#</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p>다른 사람이 쓴 글에서 <code>$ ls -l</code> 처럼 앞에 <code>$</code> 가 붙은 명령을 보면, <code>$</code> 는 <strong>치지 않는다.</strong> 프롬프트를 표시한 것일 뿐이다.</p>
+</blockquote>
+<h2 id="1-3-첫-명령">1-3. 첫 명령</h2>
+<p>명령을 치고 <strong>Enter</strong> 를 누르면 실행된다. 하나씩 쳐 보자.</p>
+<pre><code class="language-bash">whoami            # 나는 누구? (사용자 이름)
+hostname          # 이 컴퓨터의 이름
+date              # 지금 날짜와 시각
+echo 안녕 리눅스    # echo: 뒤에 쓴 글을 그대로 화면에 보여 준다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ whoami
+hong
+hong@mypc:~$ hostname
+mypc
+hong@mypc:~$ date
+Tue Dec  1 10:01:35 KST 2026
+hong@mypc:~$ echo 안녕 리눅스
+안녕 리눅스
+</code></pre>
+<p>결과를 보여 준 뒤 다시 프롬프트가 나타나면 "다음 명령을 쳐도 된다" 는 뜻이다. <code>clear</code> (또는 <code>Ctrl+L</code>) 를 치면 화면이 깨끗해진다.</p>
+<h2 id="1-4-명령의-모양---명령-옵션-인자">1-4. 명령의 모양 - 명령, 옵션, 인자</h2>
+<p>리눅스 명령은 거의 모두 같은 모양이다.</p>
+<figure><a href="../images/fig_command.png" target="_blank"><img src="../images/fig_command.png" alt="명령 = 명령 이름 + 옵션 + 인자, 사이는 빈칸" loading="lazy"></a><figcaption>명령 = 명령 이름 + 옵션 + 인자, 사이는 빈칸</figcaption></figure>
+<ul>
+<li><strong>명령 이름</strong> - 무엇을 할지 (<code>ls</code> = 목록 보기)</li>
+<li><strong>옵션</strong> - 어떻게 할지. <code>-</code> 하나 + 글자 하나(<code>-l</code>), 또는 <code>--</code> + 낱말(<code>--all</code>)</li>
+<li><strong>인자</strong> - 무엇에 대해 할지 (파일 이름, 폴더 이름, 글 등)</li>
+<li>사이는 <strong>빈칸</strong>으로 나눈다. <code>ls-l</code> 처럼 붙이면 <code>ls-l</code> 이라는 다른 명령으로 알아듣는다.</li>
+</ul>
+<p><code>date</code> 하나로 옵션과 인자를 바꿔 보자.</p>
+<pre><code class="language-bash">date                 # 옵션 없이: 기본 모양
+date +%Y-%m-%d       # 인자로 모양 지정: 년-월-일 (+ 뒤의 % 글자가 날짜 조각)
+date -u              # -u 옵션: 세계 표준시(UTC)로 보여 준다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ date
+Tue Dec  1 10:01:38 KST 2026
+hong@mypc:~$ date +%Y-%m-%d
+2026-12-01
+hong@mypc:~$ date -u
+Tue Dec  1 01:01:40 UTC 2026
+</code></pre>
+<p>한 글자 옵션은 <strong>붙여 쓸 수 있다.</strong> <code>ls -l -a</code> 와 <code>ls -la</code> 는 같다. (2장에서 자세히 본다)</p>
+<h3 id="대소문자를-가린다">대소문자를 가린다</h3>
+<p>리눅스는 <strong>대문자와 소문자를 다른 글자로 본다.</strong> 명령도, 파일 이름도 마찬가지다.</p>
+<pre><code class="language-bash">Date                 # 대문자 D 로 시작하면 다른 명령이다
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ Date
+Command 'Date' not found, did you mean:
+  command 'date' from deb coreutils-from-gnu (0.0.0~ubuntu25)
+  command 'date' from deb coreutils-from-uutils (0.0.0~ubuntu25)
+  command 'date' from deb coreutils-from-busybox (0.0.0~ubuntu25)
+  command 'date' from deb coreutils-from-toybox (0.0.0~ubuntu25)
+  command 'kate' from deb kate (4:25.12.3-0ubuntu1)
+  command 'late' from deb late (0.1.0-15)
+Try: sudo apt install &lt;deb name&gt;
+</code></pre>
+<p><code>command not found</code> 는 "그런 이름의 명령이 없다" 는 뜻이다. 철자, 대소문자, 빈칸을 먼저 확인한다. 우분투는 비슷한 명령을 찾아 알려 주기도 한다.</p>
+<h2 id="1-5-도움말-찾기-----help-와-man">1-5. 도움말 찾기 - --help 와 man</h2>
+<p>명령과 옵션을 다 외울 필요는 없다. <strong>찾는 법</strong> 을 알면 된다.</p>
+<p><strong>--help 옵션</strong> - 대부분의 명령이 짧은 사용법을 보여 준다.</p>
+<pre><code class="language-bash">mkdir --help         # mkdir(폴더 만들기)의 사용법
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ mkdir --help
+Create the given DIRECTORY(ies) if they do not exist
+
+Usage: mkdir [OPTION]... DIRECTORY...
+
+Arguments:
+  &lt;dirs&gt;...
+
+Options:
+  -m, --mode &lt;mode&gt;    set file mode (not implemented on windows)
+  -p, --parents        make parent directories as needed
+  -v, --verbose        print a message for each printed directory
+  -Z                   set SELinux security context of each created directory to the default
+                       type
+      --context &lt;CTX&gt;  like -Z, or if CTX is specified then set the SELinux or SMACK
+                       security context to CTX
+  -h, --help           Print help
+  -V, --version        Print version
+
+Each MODE is of the form [ugoa]*([-+=]([rwxXst]*|[ugo]))+|[-+=]?[0-7]+.
+</code></pre>
+<p>맨 위 <code>Usage:</code> 줄이 명령의 모양이다. <code>[OPTION]...</code> 처럼 대괄호는 "써도 되고 안 써도 된다", <code>...</code> 은 "여러 개 쓸 수 있다" 는 뜻이다.</p>
+<p><strong>man (manual)</strong> - 자세한 설명서를 연다.</p>
+<pre><code class="language-bash">man ls               # ls 의 설명서. 읽는 동안은 아래 키를 쓴다
+</code></pre>
+<figure><a href="../images/term_man.png" target="_blank"><img src="../images/term_man.png" alt="man ls 화면 - 아래쪽에 지금 위치가 보인다. q 를 누르면 빠져나온다" loading="lazy"></a><figcaption>man ls 화면 - 아래쪽에 지금 위치가 보인다. q 를 누르면 빠져나온다</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>키</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↓</code> <code>↑</code> / <code>Space</code> <code>b</code></td>
+<td>한 줄 / 한 쪽 내리고 올리기</td>
+</tr>
+<tr>
+<td><code>/낱말</code> 그리고 Enter</td>
+<td>낱말 찾기 (<code>n</code> 다음 것, <code>N</code> 이전 것)</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td><strong>빠져나오기</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p><code>man</code> 과 3장의 <code>less</code> 는 키가 같다. <strong>q 로 나온다</strong> 는 것만은 꼭 기억하자. 처음에 가장 많이 막히는 곳이다.</p>
+</blockquote>
+<h2 id="1-6-빠르게-치는-법---자동-완성과-기록">1-6. 빠르게 치는 법 - 자동 완성과 기록</h2>
+<h3 id="tab-자동-완성">Tab 자동 완성</h3>
+<p>명령이나 파일 이름의 앞 몇 글자만 치고 <strong>Tab</strong> 키를 누르면 나머지를 채워 준다.</p>
+<ul>
+<li><code>whoa</code> 까지 치고 Tab → <code>whoami</code> 로 완성된다.</li>
+<li>후보가 여러 개면 아무 일도 안 일어난다. <strong>Tab 을 한 번 더</strong> 누르면 후보 목록을 보여 준다.</li>
+</ul>
+<pre><code class="language-text">hong@mypc:~$ who        ← 여기서 Tab 을 두 번
+who     whoami
+</code></pre>
+<blockquote class="note">
+<p><strong>오타를 줄이는 가장 좋은 습관이 Tab 이다.</strong> 파일 이름이 길수록 꼭 Tab 으로 친다. Tab 으로 완성이 안 되면 그 이름의 파일이 거기 없다는 신호다.</p>
+</blockquote>
+<h3 id="지난-명령-다시-쓰기">지난 명령 다시 쓰기</h3>
+<ul>
+<li><code>↑</code> <code>↓</code> - 전에 친 명령을 하나씩 불러온다. 고쳐서 다시 실행할 때 편하다.</li>
+<li><code>history</code> - 전에 친 명령의 목록을 번호와 함께 보여 준다.</li>
+<li><code>Ctrl+R</code> 후 글자 몇 개 - 전에 친 명령 가운데 그 글자가 들어간 것을 찾는다.</li>
+</ul>
+<pre><code class="language-bash">history 5            # 마지막 5개만
+</code></pre>
+<div class="out">실행 결과</div>
+
+<pre><code class="language-text">hong@mypc:~$ whoami
+hong
+hong@mypc:~$ hostname
+mypc
+hong@mypc:~$ date
+Tue Dec  1 10:01:50 KST 2026
+hong@mypc:~$ history 5
+    1  whoami
+    2  hostname
+    3  date
+    4  history 5
+</code></pre>
+<h3 id="꼭-알아야-할-단축키">꼭 알아야 할 단축키</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>키</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+C</code></td>
+<td>실행 중인 명령을 <strong>멈춘다.</strong> 화면이 멈춘 것 같을 때 가장 먼저 누른다</td>
+</tr>
+<tr>
+<td><code>Ctrl+L</code></td>
+<td>화면 지우기 (<code>clear</code> 와 같다)</td>
+</tr>
+<tr>
+<td><code>Ctrl+A</code> / <code>Ctrl+E</code></td>
+<td>줄의 맨 앞 / 맨 뒤로</td>
+</tr>
+<tr>
+<td><code>Ctrl+U</code></td>
+<td>커서 앞의 글자를 모두 지운다 (잘못 친 줄을 통째로 지울 때)</td>
+</tr>
+<tr>
+<td><code>Ctrl+D</code></td>
+<td>입력 끝. 프롬프트에서 누르면 터미널을 닫는다 (<code>exit</code> 와 같다)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p><strong>복사·붙여넣기</strong> - 리눅스 터미널에서 <code>Ctrl+C</code> 는 "멈춤" 이다. Windows 터미널에서는 마우스로 글자를 고르고 <strong>오른쪽 클릭</strong>(또는 <code>Ctrl+Shift+C</code>)하면 복사, 다시 <strong>오른쪽 클릭</strong>(또는 <code>Ctrl+Shift+V</code>)하면 붙여넣기가 된다.</p>
+</blockquote>
+<h2 id="1-7-명령이-끝나지-않을-때">1-7. 명령이 끝나지 않을 때</h2>
+<p><code>sleep 100</code> 은 100초 동안 아무것도 안 하고 기다리는 명령이다. 쳐 보면 프롬프트가 돌아오지 않는다. 이때 <code>Ctrl+C</code> 를 누르면 멈추고 프롬프트가 돌아온다.</p>
+<pre><code class="language-text">hong@mypc:~$ sleep 100
+^C
+hong@mypc:~$
+</code></pre>
+<p><code>^C</code> 는 <code>Ctrl+C</code> 를 눌렀다는 표시다. 3장의 <code>tail -f</code>, 8장의 <code>ping</code> 처럼 <strong>스스로 끝나지 않는 명령</strong> 은 모두 이렇게 멈춘다.</p>
+<h2 id="정리">정리</h2>
+<ul>
+<li>프롬프트 <code>hong@mypc:~$</code> = 사용자 @ 컴퓨터 : 폴더 $</li>
+<li>명령은 <code>명령 옵션 인자</code> 모양이고 빈칸으로 나눈다. 대소문자를 가린다.</li>
+<li>모르면 <code>명령 --help</code>, 자세히는 <code>man 명령</code> (q 로 나온다).</li>
+<li>Tab 으로 자동 완성, <code>↑</code> 로 지난 명령, <code>Ctrl+C</code> 로 멈추기.</li>
+</ul>
+<h2 id="확인-문제">확인 문제</h2>
+<ol>
+<li>프롬프트 <code>kim@web01:/var/log$</code> 에서 사용자 이름, 컴퓨터 이름, 지금 폴더는 각각 무엇인가?</li>
+<li><code>ls -l -a -h</code> 를 한 글자 옵션을 붙여서 더 짧게 쓰면?</li>
+<li><code>LS</code> 라고 쳤더니 <code>command not found</code> 가 나왔다. 왜일까?</li>
+<li><code>man ls</code> 를 열었는데 빠져나오는 법을 모르겠다. 어떤 키를 누를까?</li>
+<li>명령을 쳤는데 프롬프트가 돌아오지 않고 아무 반응이 없다. 가장 먼저 해 볼 것은?</li>
+</ol>
+<nav class="pager"><a href="ch00.html"><small>← 이전</small>0장 과정 안내와 실습 준비</a><a class="next" href="ch02.html"><small>다음 →</small>2장 파일과 디렉터리</a></nav>
+</article></div>
+<footer>리눅스 터미널 기초 · 강사 김대철 · <a href="https://github.com/sinaboro/linux-terminal-basics">GitHub</a></footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
+<script>
+document.querySelectorAll('pre code').forEach(function(el){
+  if(window.hljs && !/language-(text|plaintext)/.test(el.className)){ try{ hljs.highlightElement(el); }catch(e){} }
+  var b=document.createElement('button'); b.className='copy'; b.textContent='복사';
+  b.onclick=function(){                       // 코드 상자의 글자를 그대로 클립보드에 복사
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      b.textContent='복사됨'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent='복사'; b.classList.remove('ok'); },1500);
+    });
+  };
+  el.parentNode.appendChild(b);
+});
+</script>
+</body></html>
