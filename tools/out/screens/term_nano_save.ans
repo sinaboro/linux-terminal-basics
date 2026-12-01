@@ -1,0 +1,16 @@
+[7m  GNU nano 8.7.1                   hello.txt *
+[0m안녕하세요
+nano 로 처음 쓴 파일입니다
+
+
+
+
+
+
+
+
+
+
+[7mWrite to File: hello.txt
+^G[0m Help       [7mM-D[0m DOS Format[7mM-A[0m Append    [7mM-B[0m Backup Fil[7m^T[0m Browse
+[7m^C[0m Cancel     [7mM-M[0m Mac Format[7mM-P[0m Prepend   [7m^Q[0m Discard buffer

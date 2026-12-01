@@ -1,0 +1,6 @@
+! rm -rf ~/linux-terminal-basics
+### clone
+$ cd ~
+$ git clone https://github.com/sinaboro/linux-terminal-basics.git
+$ cp -r linux-terminal-basics/practice linux-lab
+$ ls linux-lab

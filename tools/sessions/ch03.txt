@@ -1,0 +1,51 @@
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab && cd ~/linux-lab
+### cat
+$ cd ~/linux-lab
+$ cat memo.txt
+$ cat -n memo.txt
+### less
+% 92 22
+$ less logs/access.log
+@ term_less
+^ q
+% 92 50
+### headtail
+$ head -n 3 logs/app.log
+$ tail -n 3 logs/app.log
+### tailf
+$ tail -f logs/app.log
+~ 1
+& echo "2026-12-01 10:30:00 [ERROR] 테스트 오류" >> ~/linux-lab/logs/app.log
+~ 1.5
+^ C-c
+### redirect
+$ echo "첫째 줄" > note.txt
+$ echo "둘째 줄" >> note.txt
+$ cat note.txt
+$ echo "덮어쓰기" > note.txt
+$ cat note.txt
+### nano
+% 72 16
+$ nano hello.txt
+< 안녕하세요
+= nano 로 처음 쓴 파일입니다
+@ term_nano
+^ C-o
+@ term_nano_save
+^ Enter
+^ C-x
+% 92 50
+$ cat hello.txt
+### vim
+% 72 12
+$ vim vimtest.txt
+^ i
+= hello vim
+@ term_vim
+^ Escape
+= :wq
+^ Enter
+% 92 50
+$ cat vimtest.txt
+### file
+$ file memo.txt docs/images/logo.png /usr/bin/ls

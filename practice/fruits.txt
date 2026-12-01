@@ -1,0 +1,12 @@
+apple
+banana
+cherry
+apple
+grape
+banana
+apple
+melon
+cherry
+kiwi
+banana
+apple

@@ -1,0 +1,62 @@
+#! systemd
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab; export PAGER="less -FRX" SYSTEMD_PAGER="less -FRX"
+! echo 1234 | sudo -S apt-get update -qq; sudo apt-get install -y -qq nginx curl
+### ip
+$ ip -br addr
+$ hostname -I
+### ping
+$ ping -c 3 ubuntu.com
+### ss
+$ sudo ss -tlnp
+### curl
+$ curl http://localhost | head -n 5
+$ curl -I http://localhost
+### curl-api
+$ curl -s https://api.github.com/repos/torvalds/linux | grep -E '"(full_name|stargazers_count)"'
+$ curl -s -o page.html https://example.com
+$ ls -l page.html
+### sshd
+$ sudo apt install -y openssh-server
+$ sudo useradd -m -s /bin/bash kim
+$ echo "kim:1234" | sudo chpasswd
+### ssh
+$ ssh kim@localhost
+< yes
+< 1234
+$ whoami
+$ pwd
+$ exit
+### scp
+$ cd ~/linux-lab
+$ scp memo.txt kim@localhost:/tmp/memo_from_hong.txt
+< 1234
+$ scp kim@localhost:/etc/hostname ./server_hostname
+< 1234
+$ cat server_hostname
+### keygen
+$ ssh-keygen -t ed25519
+^ Enter
+~ 0.5
+^ Enter
+~ 0.5
+^ Enter
+~ 1
+$ ls -l ~/.ssh
+### copyid
+$ ssh-copy-id kim@localhost
+< 1234
+### keylogin
+$ ssh kim@localhost
+$ cat ~/.ssh/authorized_keys
+$ exit
+### mission
+$ curl -s -o ubuntu.html https://ubuntu.com
+$ ls -lh ubuntu.html
+$ ssh kim@localhost
+$ echo "kim 이 만든 파일" > ~/hello_from_kim.txt
+$ exit
+$ scp kim@localhost:~/hello_from_kim.txt ~/linux-lab/
+$ cat ~/linux-lab/hello_from_kim.txt
+$ sudo pkill -u kim
+$ sudo userdel -r kim
+$ sudo systemctl disable --now ssh.socket ssh

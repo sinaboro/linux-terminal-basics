@@ -1,0 +1,60 @@
+#! systemd
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab; export PAGER="less -FRX" SYSTEMD_PAGER="less -FRX"
+### update
+$ sudo apt update
+< 1234
+### install
+$ tree
+$ sudo apt install -y tree
+$ tree linux-lab
+### search
+$ apt search "^cowsay"
+$ apt show tree
+$ sudo apt remove -y tree
+### ps
+$ ps
+$ ps aux | head -n 6
+### ps-grep
+$ ps aux | grep bash
+### top
+% 92 22
+$ top
+~ 2
+@ term_top
+^ q
+% 92 50
+### kill
+$ sleep 1000 &
+$ ps
+$ kill {pgrep:sleep}
+$ ps
+### jobs
+$ sleep 500
+~ 1
+^ C-z
+$ jobs
+$ bg
+$ jobs
+$ kill %1
+$ jobs
+### nginx
+$ sudo apt install -y nginx
+$ systemctl status nginx
+### systemctl
+$ sudo systemctl stop nginx
+$ systemctl is-active nginx
+$ sudo systemctl start nginx
+$ systemctl is-active nginx
+$ sudo systemctl restart nginx
+### mission
+$ sudo apt install -y htop
+$ sleep 300 &
+$ sleep 300 &
+$ jobs
+$ pkill sleep
+$ jobs
+$ sudo systemctl stop nginx
+$ sudo systemctl disable nginx
+$ systemctl status nginx
+$ sudo systemctl enable --now nginx
+$ systemctl is-active nginx

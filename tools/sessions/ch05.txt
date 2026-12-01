@@ -1,0 +1,60 @@
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab
+### id
+$ whoami
+$ id
+### denied
+$ touch /etc/test.conf
+### sudo
+$ sudo touch /etc/test.conf
+< 1234
+$ ls -l /etc/test.conf
+$ sudo rm /etc/test.conf
+### read
+$ cd ~/linux-lab
+$ ls -l memo.txt
+$ ls -ld ~ /tmp /etc
+$ ls -l /etc/shadow
+### shadow
+$ cat /etc/shadow
+### noexec
+$ echo 'echo "스크립트가 실행되었습니다"' > hello.sh
+$ ls -l hello.sh
+$ ./hello.sh
+### chmodx
+$ chmod u+x hello.sh
+$ ls -l hello.sh
+$ ./hello.sh
+### chmod-sym
+$ chmod go-r memo.txt
+$ ls -l memo.txt
+$ chmod a=r memo.txt
+$ ls -l memo.txt
+$ echo "덧붙이기" >> memo.txt
+$ chmod u+w memo.txt
+### chmod-num
+$ echo "DB_PASSWORD=secret1234" > secret.env
+$ chmod 600 secret.env
+$ ls -l secret.env
+$ chmod 755 hello.sh
+$ ls -l hello.sh
+### chown
+$ sudo useradd -m -s /bin/bash kim
+$ id kim
+$ sudo cp hello.sh /home/kim/
+$ sudo ls -l /home/kim/hello.sh
+$ sudo chown kim:kim /home/kim/hello.sh
+$ sudo ls -l /home/kim/hello.sh
+### as-kim
+$ sudo -u kim cat /home/hong/linux-lab/memo.txt
+$ sudo -u kim cat /home/kim/hello.sh
+$ sudo userdel -r kim
+### mission
+$ mkdir private
+$ chmod 700 private
+$ ls -ld private
+$ echo "echo 실행 성공" > run.sh
+$ chmod +x run.sh
+$ ./run.sh
+$ chmod 644 secret.env
+$ chmod 600 secret.env
+$ ls -l secret.env

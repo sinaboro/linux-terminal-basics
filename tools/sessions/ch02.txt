@@ -1,0 +1,67 @@
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab
+### pwd
+$ pwd
+### ls
+$ ls
+$ ls linux-lab
+### ls-options
+$ ls -l linux-lab
+$ ls -a
+$ ls -lh linux-lab/logs
+$ ls -F linux-lab
+### cd
+$ cd linux-lab
+$ pwd
+$ cd logs
+$ pwd
+$ cd ..
+$ pwd
+$ cd /var/log
+$ pwd
+$ cd
+$ pwd
+$ cd -
+### mkdir
+$ cd ~/linux-lab
+$ mkdir work
+$ mkdir -p work/2026/12
+$ touch work/hello.txt
+$ ls -R work
+### mkdir-error
+$ mkdir work/2027/01
+### cp
+$ cp memo.txt work/
+$ cp memo.txt work/memo_backup.txt
+$ cp -r docs work/docs_copy
+$ ls work
+### cp-error
+$ cp docs work/docs2
+### mv
+$ mv work/hello.txt work/hi.txt
+$ mv work/memo_backup.txt work/2026
+$ mv work/docs_copy work/old_docs
+$ ls -R work
+### rm
+$ rm work/hi.txt
+$ rmdir work/2026/12
+$ rm -r work/old_docs
+$ ls -R work
+### rm-i
+$ rm -i work/memo.txt
+< n
+$ ls work
+### glob
+$ ls *.txt
+$ ls docs/report_*
+$ mkdir -p work/reports
+$ cp docs/report_*.txt work/reports/
+$ ls work/reports
+$ echo docs/*
+### mission
+$ mkdir -p project/src project/backup
+$ cp memo.txt project/src/
+$ mv project/src/memo.txt project/src/todo.txt
+$ cp -r docs project/backup/
+$ ls -R project
+$ rm -r project
+$ ls

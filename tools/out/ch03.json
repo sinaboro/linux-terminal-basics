@@ -1,0 +1,10 @@
+{
+ "cat": "hong@mypc:~/linux-lab$ cd ~/linux-lab\nhong@mypc:~/linux-lab$ cat memo.txt\n오늘 할 일\n1. 리눅스 터미널 열기\n2. pwd, ls, cd 연습하기\n3. 실습 폴더 정리하기\n4. 로그 파일에서 ERROR 찾기\n5. 셸 스크립트 하나 만들기\nhong@mypc:~/linux-lab$ cat -n memo.txt\n     1\t오늘 할 일\n     2\t1. 리눅스 터미널 열기\n     3\t2. pwd, ls, cd 연습하기\n     4\t3. 실습 폴더 정리하기\n     5\t4. 로그 파일에서 ERROR 찾기\n     6\t5. 셸 스크립트 하나 만들기",
+ "less": "hong@mypc:~/linux-lab$ less logs/access.log",
+ "headtail": "hong@mypc:~/linux-lab$ head -n 3 logs/app.log\n2026-12-01 10:00:34 [INFO ] 사용자 로그인 성공\n2026-12-01 10:01:37 [WARN ] 응답이 느림 (1200ms)\n2026-12-01 10:02:18 [ERROR] DB 연결 실패\nhong@mypc:~/linux-lab$ tail -n 3 logs/app.log\n2026-12-01 10:27:10 [INFO ] 사용자 로그인 성공\n2026-12-01 10:28:17 [WARN ] 로그인 3회 실패\n2026-12-01 10:29:26 [ERROR] DB 연결 실패",
+ "tailf": "hong@mypc:~/linux-lab$ tail -f logs/app.log\n2026-12-01 10:20:25 [ERROR] DB 연결 실패\n2026-12-01 10:21:41 [INFO ] 사용자 로그인 성공\n2026-12-01 10:22:41 [INFO ] 캐시 갱신\n2026-12-01 10:23:28 [INFO ] 사용자 로그인 성공\n2026-12-01 10:24:45 [WARN ] 디스크 사용량 80%\n2026-12-01 10:25:08 [INFO ] 캐시 갱신\n2026-12-01 10:26:50 [INFO ] 캐시 갱신\n2026-12-01 10:27:10 [INFO ] 사용자 로그인 성공\n2026-12-01 10:28:17 [WARN ] 로그인 3회 실패\n2026-12-01 10:29:26 [ERROR] DB 연결 실패\n2026-12-01 10:30:00 [ERROR] 테스트 오류\n^C",
+ "redirect": "hong@mypc:~/linux-lab$ echo \"첫째 줄\" > note.txt\nhong@mypc:~/linux-lab$ echo \"둘째 줄\" >> note.txt\nhong@mypc:~/linux-lab$ cat note.txt\n첫째 줄\n둘째 줄\nhong@mypc:~/linux-lab$ echo \"덮어쓰기\" > note.txt\nhong@mypc:~/linux-lab$ cat note.txt\n덮어쓰기",
+ "nano": "hong@mypc:~/linux-lab$ nano hello.txt\nhong@mypc:~/linux-lab$ cat hello.txt\n안녕하세요\nnano 로 처음 쓴 파일입니다",
+ "vim": "hong@mypc:~/linux-lab$ vim vimtest.txt\nhong@mypc:~/linux-lab$ cat vimtest.txt\nhello vim",
+ "file": "hong@mypc:~/linux-lab$ file memo.txt docs/images/logo.png /usr/bin/ls\nmemo.txt:             Unicode text, UTF-8 text\ndocs/images/logo.png: empty\n/usr/bin/ls:          symbolic link to ../lib/cargo/bin/coreutils/ls"
+}

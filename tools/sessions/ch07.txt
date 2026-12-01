@@ -1,0 +1,54 @@
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab
+### var
+$ name=hong
+$ echo $name
+$ echo "안녕하세요, $name 님"
+$ echo '안녕하세요, $name 님'
+$ name = kim
+### subst
+$ today=$(date +%Y%m%d)
+$ echo $today
+$ echo "백업 파일 이름: backup_$today.tar.gz"
+### env
+$ echo $HOME
+$ echo $USER
+$ echo $SHELL
+$ echo $PATH
+$ printenv HOME LANG
+### export
+$ greeting=hello
+$ bash -c 'echo "새 프로그램에서: [$greeting]"'
+$ export greeting
+$ bash -c 'echo "새 프로그램에서: [$greeting]"'
+$ export DB_HOST=localhost
+### which
+$ which ls
+$ which python3 nano
+$ type cd
+### path-add
+$ mkdir -p ~/mytools
+$ printf '#!/bin/bash\necho "내 도구가 실행되었습니다 ($(date +%%H:%%M))"\n' > ~/mytools/hi
+$ chmod +x ~/mytools/hi
+$ hi
+$ export PATH="$PATH:$HOME/mytools"
+$ hi
+$ which hi
+### bashrc
+$ echo 'export PATH="$PATH:$HOME/mytools"' >> ~/.bashrc
+$ tail -n 2 ~/.bashrc
+$ source ~/.bashrc
+### alias
+$ alias
+$ alias lab='cd ~/linux-lab'
+$ lab
+$ pwd
+$ ll
+### mission
+$ cd
+$ course=linux
+$ echo "이 과정은 $course 입니다"
+$ echo "alias logs='cd ~/linux-lab/logs && ls -l'" >> ~/.bashrc
+$ source ~/.bashrc
+$ logs
+$ export APP_ENV=dev
+$ bash -c 'echo $APP_ENV'

@@ -1,0 +1,54 @@
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab
+### grep
+$ cd ~/linux-lab
+$ grep ERROR logs/app.log
+### grep-options
+$ grep -n ERROR logs/app.log
+$ grep -c ERROR logs/app.log
+$ grep -i error logs/app.log
+$ grep -v INFO logs/app.log
+### grep-r
+$ grep -r 보고서 docs
+$ grep -rl 보고서 .
+### find
+$ find . -name "*.txt"
+$ find . -type d
+$ find . -name "report*" -type f
+$ find . -empty
+### pipe
+$ grep ERROR logs/app.log | wc -l
+$ cat logs/access.log | grep " 500 " | wc -l
+$ ls /usr/bin | wc -l
+$ ls /usr/bin | grep zip
+### wc-sort
+$ wc memo.txt
+$ wc -l memo.txt
+$ sort fruits.txt
+$ sort -r fruits.txt
+### uniq
+$ sort fruits.txt | uniq
+$ sort fruits.txt | uniq -c
+$ sort fruits.txt | uniq -c | sort -rn
+### cut
+$ cat students.csv
+$ cut -d, -f1 students.csv
+$ cut -d, -f1,3 students.csv
+### cut-log
+$ head -n 3 logs/access.log
+$ cut -d" " -f1 logs/access.log | sort | uniq -c | sort -rn
+### redirect
+$ grep ERROR logs/app.log > errors.txt
+$ cat errors.txt
+$ ls memo.txt nofile.txt
+$ ls memo.txt nofile.txt > out.txt
+$ ls memo.txt nofile.txt 2> err.txt
+$ cat out.txt err.txt
+### devnull
+$ find /etc -name "hostname"
+$ find /etc -name "hostname" 2> /dev/null
+### mission
+$ wc -l logs/access.log
+$ grep -c " 404 " logs/access.log
+$ cut -d" " -f7 logs/access.log | sort | uniq -c | sort -rn
+$ grep POST logs/access.log > post.txt
+$ cat post.txt

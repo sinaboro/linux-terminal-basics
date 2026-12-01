@@ -1,0 +1,42 @@
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab; mkdir -p ~/linux-lab/scripts; cp ~/linux-terminal-basics/examples/*.sh ~/linux-lab/scripts/; chmod 644 ~/linux-lab/scripts/*.sh; cd ~/linux-lab/scripts
+### greet
+$ chmod +x greet.sh
+$ ./greet.sh 홍길동
+< 사과
+### check
+$ chmod +x check_file.sh
+$ ./check_file.sh
+$ ./check_file.sh ../memo.txt
+$ ./check_file.sh ../logs
+$ ./check_file.sh nothing.txt
+$ echo $?
+### andor
+$ mkdir -p ~/tmpdir && echo "만들기 성공"
+$ cd /nowhere || echo "이동 실패"
+### count
+$ chmod +x count_files.sh
+$ ./count_files.sh
+### tar
+$ cd ~/linux-lab
+$ tar -czf docs.tar.gz docs
+$ ls -lh docs.tar.gz
+$ tar -tzf docs.tar.gz
+$ mkdir restore
+$ tar -xzf docs.tar.gz -C restore
+$ ls -R restore
+### backup
+$ cd ~/linux-lab/scripts
+$ chmod +x backup.sh
+$ ./backup.sh ~/linux-lab/docs
+~ 1
+$ ./backup.sh ~/linux-lab/docs
+~ 1
+$ ./backup.sh ~/linux-lab/docs
+~ 1
+$ ./backup.sh ~/linux-lab/docs
+$ ls ~/backups
+$ ./backup.sh ~/nothing
+$ echo $?
+### report
+$ chmod +x log_report.sh
+$ ./log_report.sh

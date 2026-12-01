@@ -1,0 +1,27 @@
+! cp -r ~/linux-terminal-basics/practice ~/linux-lab
+### sysinfo
+$ df -h /
+$ du -sh ~/linux-lab
+$ free -h
+$ uname -r
+$ uptime
+### diff-ln
+$ cd ~/linux-lab
+$ cp memo.txt memo2.txt
+$ echo "6. 복습하기" >> memo2.txt
+$ diff memo.txt memo2.txt
+$ ln -s logs/app.log app
+$ ls -l app
+$ head -n 2 app
+### sed-awk
+$ sed 's/apple/사과/' fruits.txt | head -n 3
+$ sed -i 's/kiwi/키위/g' fruits.txt
+$ grep 키위 fruits.txt
+$ awk '{print $1, $9}' logs/access.log | head -n 3
+$ awk -F, 'NR > 1 && $3 >= 90 {print $1, $3}' students.csv
+### crlf
+! printf '#!/bin/bash\r\necho hi\r\n' > ~/linux-lab/win.sh; chmod +x ~/linux-lab/win.sh
+$ ./win.sh
+$ file win.sh
+$ sed -i 's/\r$//' win.sh
+$ ./win.sh

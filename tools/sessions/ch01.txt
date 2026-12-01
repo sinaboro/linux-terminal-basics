@@ -1,0 +1,26 @@
+### first
+$ whoami
+$ hostname
+$ date
+$ echo 안녕 리눅스
+### date
+$ date
+$ date +%Y-%m-%d
+$ date -u
+### case
+$ Date
+### help
+$ mkdir --help
+### history
+! history -c
+$ whoami
+$ hostname
+$ date
+$ history 5
+### man
+! export MANPAGER=less
+% 92 26
+$ man ls
+@ term_man
+^ q
+% 92 50
