@@ -1,0 +1,3 @@
+{
+ "clone": "hong@mypc:~$ cd ~\nhong@mypc:~$ git clone https://github.com/sinaboro/linux-terminal-basics.git\nCloning into 'linux-terminal-basics'...\nremote: Enumerating objects: 108, done.\nremote: Counting objects: 100% (108/108), done.\nremote: Compressing objects: 100% (100/100), done.\nremote: Total 108 (delta 0), reused 108 (delta 0), pack-reused 0 (from 0)\nReceiving objects: 100% (108/108), 2.94 MiB | 17.39 MiB/s, done.\nhong@mypc:~$ cp -r linux-terminal-basics/practice linux-lab\nhong@mypc:~$ ls linux-lab\nREADME.txt  docs  fruits.txt  logs  memo.txt  students.csv"
+}
