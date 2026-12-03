@@ -184,19 +184,19 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <td><code>find . -name "*.log" -type f</code></td>
 </tr>
 <tr>
-<td><code>\|</code></td>
+<td><code>|</code></td>
 <td>앞 출력 → 뒤 입력</td>
-<td><code>ps aux \| grep nginx</code></td>
+<td><code>ps aux | grep nginx</code></td>
 </tr>
 <tr>
 <td><code>wc -l</code></td>
 <td>줄 수</td>
-<td><code>grep ERROR a.log \| wc -l</code></td>
+<td><code>grep ERROR a.log | wc -l</code></td>
 </tr>
 <tr>
 <td><code>sort</code> / <code>uniq -c</code></td>
 <td>정렬 / 중복 세기</td>
-<td><code>sort a \| uniq -c \| sort -rn</code></td>
+<td><code>sort a | uniq -c | sort -rn</code></td>
 </tr>
 <tr>
 <td><code>cut</code></td>
@@ -258,7 +258,7 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <tr>
 <td><code>ps aux</code> / <code>top</code></td>
 <td>프로세스 목록 / 실시간</td>
-<td><code>ps aux \| grep java</code></td>
+<td><code>ps aux | grep java</code></td>
 </tr>
 <tr>
 <td><code>kill</code> / <code>pkill</code></td>
@@ -388,7 +388,7 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <td>반복</td>
 </tr>
 <tr>
-<td><code>&amp;&amp;</code> / <code>\|\|</code></td>
+<td><code>&amp;&amp;</code> / <code>||</code></td>
 <td>성공하면 / 실패하면 다음 명령</td>
 </tr>
 <tr>
